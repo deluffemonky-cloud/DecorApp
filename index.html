@@ -334,6 +334,8 @@
     const DB_NAME = 'DecorAppDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'works';
+    const LEGACY_STORAGE_KEYS = ['decorapp_works_storage_v2', 'decorapp_works_storage_v1', 'decorapp_works'];
+    const MIGRATION_DONE_KEY = 'decorapp_indexeddb_migrated_v1';
 
     const CATEGORIES = ['الكل', 'ديكورات جبسية', 'بديل الرخام', 'أسقف مستعارة'];
     let currentCategory = 'الكل';
@@ -438,8 +440,49 @@
         .replace(/"/g, '&quot;');
     }
 
+    async function migrateLegacyStorageIfNeeded() {
+      try {
+        if (localStorage.getItem(MIGRATION_DONE_KEY) === '1') {
+          return;
+        }
+
+        const existingWorks = await getAllWorks();
+        const existingIds = new Set(existingWorks.map((w) => w.id));
+
+        for (const key of LEGACY_STORAGE_KEYS) {
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0) continue;
+
+          for (let i = 0; i < parsed.length; i++) {
+            const oldItem = parsed[i];
+            if (!oldItem || (!oldItem.imageData && !oldItem.image && !oldItem.src)) continue;
+
+            const normalizedCat = normalizeCategory(oldItem.category);
+            const itemId = Number(oldItem.id) || (Date.now() - i * 1000);
+            if (existingIds.has(itemId)) continue;
+
+            await saveWorkItem({
+              id: itemId,
+              category: normalizedCat,
+              title: (oldItem.title && String(oldItem.title).trim()) || normalizedCat,
+              imageData: oldItem.imageData || oldItem.image || oldItem.src
+            });
+            existingIds.add(itemId);
+          }
+        }
+
+        localStorage.setItem(MIGRATION_DONE_KEY, '1');
+      } catch (err) {
+        console.warn('تعذر ترحيل البيانات القديمة تلقائياً:', err);
+      }
+    }
+
     async function renderGallery() {
       try {
+        await migrateLegacyStorageIfNeeded();
         const allWorks = await getAllWorks();
         const filteredWorks =
           currentCategory === 'الكل'
