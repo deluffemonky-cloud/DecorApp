@@ -235,6 +235,12 @@
       font-size: 14px;
     }
 
+    .form-hint {
+      margin-top: 5px;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+
     .modal-actions {
       display: flex;
       gap: 8px;
@@ -327,8 +333,9 @@
         </div>
 
         <div class="form-group">
-          <label for="workImage">اختر الصورة</label>
-          <input type="file" id="workImage" accept="image/*" required />
+          <label for="workImage">اختر صورة أو عدة صور</label>
+          <input type="file" id="workImage" accept="image/*" multiple required />
+          <div class="form-hint">يمكنك تحديد عدة صور دفعة واحدة.</div>
         </div>
 
         <div class="modal-actions">
@@ -353,6 +360,7 @@
     const CATEGORIES = ['الكل', 'ديكورات جبسية', 'بديل الرخام', 'أسقف مستعارة'];
     let currentCategory = 'الكل';
     let dbInstance = null;
+    let idCounter = 0;
 
     const galleryContainer = document.getElementById('galleryContainer');
     const filtersContainer = document.getElementById('filtersContainer');
@@ -366,6 +374,11 @@
     const workImageInput = document.getElementById('workImage');
     const viewerBackdrop = document.getElementById('viewerBackdrop');
     const viewerImg = document.getElementById('viewerImg');
+
+    function nextUniqueId() {
+      idCounter = (idCounter + 1) % 10000;
+      return Date.now() * 10000 + idCounter;
+    }
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -585,9 +598,9 @@
     addWorkForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const file = workImageInput.files && workImageInput.files[0];
-      if (!file) {
-        alert('يرجى اختيار صورة أولاً');
+      const files = workImageInput.files ? Array.from(workImageInput.files) : [];
+      if (files.length === 0) {
+        alert('يرجى اختيار صورة واحدة على الأقل');
         return;
       }
 
@@ -595,15 +608,23 @@
       const customTitle = workTitleInput.value.trim();
 
       saveWorkBtn.disabled = true;
-      saveWorkBtn.textContent = 'جاري الحفظ...';
+      cancelModalBtn.disabled = true;
+
+      let savedCount = 0;
 
       try {
-        await saveWorkItem({
-          id: Date.now() + Math.floor(Math.random() * 1000),
-          category: selectedCat,
-          title: customTitle || selectedCat,
-          imageBlob: file
-        });
+        for (let i = 0; i < files.length; i++) {
+          saveWorkBtn.textContent = `جاري حفظ ${i + 1} من ${files.length}...`;
+
+          await saveWorkItem({
+            id: nextUniqueId(),
+            category: selectedCat,
+            title: customTitle || selectedCat,
+            imageBlob: files[i]
+          });
+
+          savedCount += 1;
+        }
 
         currentCategory = selectedCat;
         document.querySelectorAll('.filter-btn').forEach((b) => {
@@ -615,13 +636,15 @@
         await renderGallery();
       } catch (err) {
         console.error(err);
+        await renderGallery();
         if (err && err.message === 'QUOTA_EXCEEDED') {
-          alert('ذاكرة التخزين المتاحة على الجهاز امتلأت.');
+          alert(`تم حفظ ${savedCount} من ${files.length} صور، وذاكرة التخزين المتاحة على الجهاز امتلأت.`);
         } else {
-          alert('حدث خطأ أثناء حفظ الصورة، حاول مرة أخرى.');
+          alert(`تم حفظ ${savedCount} من ${files.length} صور، وحدث خطأ أثناء إكمال الباقي.`);
         }
       } finally {
         saveWorkBtn.disabled = false;
+        cancelModalBtn.disabled = false;
         saveWorkBtn.textContent = 'حفظ';
       }
     });
