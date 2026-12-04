@@ -16,11 +16,11 @@
     }
 
     body {
-      background-color: #181a1f;
+      background-color: #121417;
       color: #f3f4f6;
       font-family: Tahoma, Arial, sans-serif;
-      padding: 24px 16px 60px;
-      line-height: 1.6;
+      padding: 20px 14px 50px;
+      line-height: 1.5;
     }
 
     .container {
@@ -29,50 +29,51 @@
     }
 
     .header {
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
     .header h1 {
-      font-size: 28px;
-      font-weight: bold;
+      font-size: 26px;
       color: #ffffff;
       margin-bottom: 4px;
     }
 
     .header p {
-      font-size: 16px;
+      font-size: 15px;
       color: #d1d5db;
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
+    .add-row {
+      margin-bottom: 14px;
+    }
+
+    .add-btn {
+      background-color: #facc15;
+      color: #111827;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
     .filter-btn {
-      background-color: #2b2f36;
+      background-color: #1f2329;
       color: #e5e7eb;
-      border: 1px solid #3c414b;
+      border: 1px solid #374151;
       padding: 8px 16px;
       border-radius: 999px;
-      cursor: pointer;
       font-size: 14px;
       font-weight: bold;
-      transition: 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      background-color: #373c46;
+      cursor: pointer;
     }
 
     .filter-btn.active {
@@ -81,34 +82,18 @@
       border-color: #facc15;
     }
 
-    .add-btn {
-      background-color: #facc15;
-      color: #111827;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
-      transition: 0.2s ease;
-    }
-
-    .add-btn:hover {
-      background-color: #eab308;
-    }
-
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
     }
 
     .card {
       position: relative;
-      background-color: #22252b;
-      border-radius: 14px;
+      background-color: #1a1d22;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #323741;
+      border: 1px solid #2d323b;
       aspect-ratio: 1 / 1;
     }
 
@@ -126,19 +111,19 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 14px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.05) 55%, transparent);
+      padding: 12px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent 45%);
       pointer-events: none;
     }
 
     .card-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: bold;
       color: #ffffff;
     }
 
     .card-cat {
-      font-size: 13px;
+      font-size: 12px;
       color: #fde047;
     }
 
@@ -146,29 +131,25 @@
       position: absolute;
       bottom: 12px;
       left: 12px;
-      background-color: rgba(185, 28, 28, 0.92);
+      background-color: #dc2626;
       color: #ffffff;
       border: none;
       border-radius: 8px;
-      padding: 5px 12px;
-      font-size: 13px;
+      padding: 5px 11px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
       pointer-events: auto;
     }
 
-    .delete-btn:hover {
-      background-color: #dc2626;
-    }
-
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 50px 20px;
+      padding: 40px 16px;
       color: #9ca3af;
-      background-color: #22252b;
-      border-radius: 14px;
-      border: 1px dashed #3c414b;
+      background-color: #1a1d22;
+      border-radius: 12px;
+      border: 1px dashed #374151;
     }
 
     .modal-backdrop {
@@ -188,26 +169,26 @@
 
     .modal {
       width: 100%;
-      max-width: 420px;
-      background-color: #22252b;
-      border: 1px solid #3c414b;
-      border-radius: 16px;
-      padding: 20px;
+      max-width: 400px;
+      background-color: #1a1d22;
+      border: 1px solid #374151;
+      border-radius: 14px;
+      padding: 18px;
     }
 
     .modal h2 {
       font-size: 18px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: #ffffff;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .form-group label {
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       font-size: 14px;
       color: #e5e7eb;
     }
@@ -216,27 +197,27 @@
     .form-group select,
     .form-group input[type="file"] {
       width: 100%;
-      padding: 10px;
-      border-radius: 10px;
+      padding: 9px;
+      border-radius: 8px;
       border: 1px solid #4b5563;
-      background-color: #181a1f;
+      background-color: #121417;
       color: #ffffff;
       font-size: 14px;
     }
 
     .modal-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       justify-content: flex-end;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
     .btn-cancel {
       background-color: #374151;
       color: #ffffff;
       border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
+      padding: 8px 14px;
+      border-radius: 8px;
       cursor: pointer;
       font-weight: bold;
     }
@@ -245,8 +226,8 @@
       background-color: #facc15;
       color: #111827;
       border: none;
-      padding: 9px 18px;
-      border-radius: 10px;
+      padding: 8px 16px;
+      border-radius: 8px;
       cursor: pointer;
       font-weight: bold;
     }
@@ -269,7 +250,7 @@
     .viewer-backdrop img {
       max-width: 95vw;
       max-height: 88vh;
-      border-radius: 12px;
+      border-radius: 10px;
       object-fit: contain;
     }
   </style>
@@ -281,15 +262,15 @@
       <p>لأعمال الديكورات الجبسية والبديل بأنواعه</p>
     </header>
 
-    <div class="toolbar">
+    <div class="add-row">
       <button type="button" class="add-btn" id="openModalBtn">+ إضافة عمل</button>
+    </div>
 
-      <div class="filters" id="filtersContainer">
-        <button type="button" class="filter-btn active" data-category="الكل">الكل</button>
-        <button type="button" class="filter-btn" data-category="ديكورات جبسية">ديكورات جبسية</button>
-        <button type="button" class="filter-btn" data-category="بديل الرخام">بديل الرخام</button>
-        <button type="button" class="filter-btn" data-category="أسقف مستعارة">أسقف مستعارة</button>
-      </div>
+    <div class="filters" id="filtersContainer">
+      <button type="button" class="filter-btn active" data-category="الكل">الكل</button>
+      <button type="button" class="filter-btn" data-category="ديكورات جبسية">ديكورات جبسية</button>
+      <button type="button" class="filter-btn" data-category="بديل الرخام">بديل الرخام</button>
+      <button type="button" class="filter-btn" data-category="أسقف مستعارة">أسقف مستعارة</button>
     </div>
 
     <main class="gallery" id="galleryContainer"></main>
@@ -371,9 +352,7 @@
           dbInstance = event.target.result;
           resolve(dbInstance);
         };
-        request.onerror = () => {
-          reject(request.error || new Error('تعذر فتح قاعدة البيانات المحلية'));
-        };
+        request.onerror = () => reject(request.error || new Error('تعذر فتح قاعدة البيانات'));
       });
     }
 
@@ -388,9 +367,7 @@
           items.sort((a, b) => (b.id || 0) - (a.id || 0));
           resolve(items);
         };
-        request.onerror = () => {
-          reject(request.error || new Error('تعذر قراءة الأعمال'));
-        };
+        request.onerror = () => reject(request.error || new Error('تعذر قراءة الأعمال'));
       });
     }
 
@@ -419,9 +396,7 @@
         const store = tx.objectStore(STORE_NAME);
         const request = store.delete(id);
         request.onsuccess = () => resolve();
-        request.onerror = () => {
-          reject(request.error || new Error('تعذر حذف العمل'));
-        };
+        request.onerror = () => reject(request.error || new Error('تعذر حذف العمل'));
       });
     }
 
@@ -442,9 +417,7 @@
 
     async function migrateLegacyStorageIfNeeded() {
       try {
-        if (localStorage.getItem(MIGRATION_DONE_KEY) === '1') {
-          return;
-        }
+        if (localStorage.getItem(MIGRATION_DONE_KEY) === '1') return;
 
         const existingWorks = await getAllWorks();
         const existingIds = new Set(existingWorks.map((w) => w.id));
@@ -452,7 +425,6 @@
         for (const key of LEGACY_STORAGE_KEYS) {
           const raw = localStorage.getItem(key);
           if (!raw) continue;
-
           const parsed = JSON.parse(raw);
           if (!Array.isArray(parsed) || parsed.length === 0) continue;
 
@@ -476,7 +448,7 @@
 
         localStorage.setItem(MIGRATION_DONE_KEY, '1');
       } catch (err) {
-        console.warn('تعذر ترحيل البيانات القديمة تلقائياً:', err);
+        console.warn('تعذر ترحيل البيانات القديمة:', err);
       }
     }
 
@@ -502,30 +474,29 @@
 
         filteredWorks.forEach((item) => {
           const cat = normalizeCategory(item.category);
-          const titleText = (item.title && item.title.trim()) ? item.title.trim() : cat;
+          const hasCustomTitle = item.title && item.title.trim() && item.title.trim() !== cat;
+          const titleText = hasCustomTitle ? item.title.trim() : '';
           const imgSrc = item.imageBlob instanceof Blob ? URL.createObjectURL(item.imageBlob) : (item.imageData || '');
 
           const card = document.createElement('div');
           card.className = 'card';
           card.innerHTML = `
-            <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" />
+            <img src="${imgSrc}" alt="${escapeHtml(titleText || cat)}" loading="lazy" />
             <div class="card-overlay">
-              <div class="card-title">${escapeHtml(titleText)}</div>
+              ${titleText ? `<div class="card-title">${escapeHtml(titleText)}</div>` : ''}
               <div class="card-cat">${escapeHtml(cat)}</div>
               <button type="button" class="delete-btn" data-id="${item.id}">حذف</button>
             </div>
           `;
 
-          const imgEl = card.querySelector('img');
-          imgEl.addEventListener('click', () => {
+          card.querySelector('img').addEventListener('click', () => {
             viewerImg.src = imgSrc;
             viewerBackdrop.classList.add('open');
           });
 
-          const delBtn = card.querySelector('.delete-btn');
-          delBtn.addEventListener('click', async (e) => {
+          card.querySelector('.delete-btn').addEventListener('click', async (e) => {
             e.stopPropagation();
-            const itemId = Number(delBtn.getAttribute('data-id'));
+            const itemId = Number(e.currentTarget.getAttribute('data-id'));
             await deleteWorkItem(itemId);
             await renderGallery();
           });
@@ -535,7 +506,7 @@
       } catch (err) {
         console.error(err);
         galleryContainer.innerHTML = `
-          <div class="empty-state">حدث خطأ أثناء تحميل المعرض من ذاكرة المتصفح.</div>
+          <div class="empty-state">تعذر تحميل المعرض من ذاكرة المتصفح.</div>
         `;
       }
     }
@@ -595,14 +566,13 @@
       saveWorkBtn.textContent = 'جاري الحفظ...';
 
       try {
-        const newWork = {
+        await saveWorkItem({
           id: Date.now() + Math.floor(Math.random() * 1000),
           category: selectedCat,
           title: customTitle || selectedCat,
           imageBlob: file
-        };
+        });
 
-        await saveWorkItem(newWork);
         currentCategory = selectedCat;
         document.querySelectorAll('.filter-btn').forEach((b) => {
           b.classList.toggle('active', b.getAttribute('data-category') === currentCategory);
@@ -614,7 +584,7 @@
       } catch (err) {
         console.error(err);
         if (err && err.message === 'QUOTA_EXCEEDED') {
-          alert('ذاكرة التخزين المتاحة على الجهاز امتلأت ولا يمكن إضافة المزيد من الصور حالياً.');
+          alert('ذاكرة التخزين المتاحة على الجهاز امتلأت.');
         } else {
           alert('حدث خطأ أثناء حفظ الصورة، حاول مرة أخرى.');
         }
