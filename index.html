@@ -335,7 +335,7 @@
         <div class="form-group">
           <label for="workImage">اختر صورة أو عدة صور</label>
           <input type="file" id="workImage" accept="image/*" multiple required />
-          <div class="form-hint">يمكنك تحديد عدة صور دفعة واحدة.</div>
+          <div class="form-hint" id="limitHint">الإضافة غير محدودة في كل قسم (بحسب مساحة التخزين المتاحة).</div>
         </div>
 
         <div class="modal-actions">
@@ -372,6 +372,7 @@
     const workCategorySelect = document.getElementById('workCategory');
     const workTitleInput = document.getElementById('workTitle');
     const workImageInput = document.getElementById('workImage');
+    const limitHint = document.getElementById('limitHint');
     const viewerBackdrop = document.getElementById('viewerBackdrop');
     const viewerImg = document.getElementById('viewerImg');
 
@@ -458,6 +459,15 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    async function updateLimitHint() {
+      try {
+        const allWorks = await getAllWorks();
+        limitHint.textContent = `إجمالي المحفوظ حالياً: ${allWorks.length} صورة (الإضافة مفتوحة وغير محدودة في كل قسم).`;
+      } catch (_) {
+        limitHint.textContent = 'الإضافة غير محدودة في كل قسم (بحسب مساحة التخزين المتاحة).';
+      }
     }
 
     async function migrateLegacyStorageIfNeeded() {
@@ -571,10 +581,11 @@
       await renderGallery();
     });
 
-    openModalBtn.addEventListener('click', () => {
+    openModalBtn.addEventListener('click', async () => {
       if (currentCategory !== 'الكل') {
         workCategorySelect.value = currentCategory;
       }
+      await updateLimitHint();
       addModalBackdrop.classList.add('open');
     });
 
