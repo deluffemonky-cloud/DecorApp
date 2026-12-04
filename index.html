@@ -1,86 +1,511 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#121212">
-  <title>محمد دبوان | لأعمال الديكور والتصميم الداخلي</title>
-  <link rel="manifest" href="manifest.json">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد دبوان | لأعمال الديكورات الجبسية والبديل بأنواعه</title>
+  <meta name="theme-color" content="#0d0d0d" />
+  <link id="dynamicManifest" rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #171717;
+      --surface-2: #222222;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #eab308;
+      --accent-text: #111111;
+      --border: #2c2c2c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+
+    .app-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .btn-add {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .categories-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 22px;
+      scrollbar-width: thin;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .works-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .work-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+
+    .work-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-2);
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 24px 10px 10px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .work-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .work-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .work-title {
+      font-size: 0.82rem;
+      color: #e5e5e5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .delete-btn {
+      background: rgba(20, 20, 20, 0.85);
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      grid-column: 1 / -1;
+    }
+
+    .empty-state h2 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .modal h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    .btn-cancel {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-
-  <header class="app-header">
-    <div class="brand">
-      <h1>محمد دبوان</h1>
-      <p>لأعمال الديكورات الجبسية والبديل بأنواعه</p>
-    </div>
-    <button id="openAddModalBtn" class="btn-gold">+ إضافة عمل</button>
-  </header>
-
-  <nav class="categories" id="categoryTabs">
-    <button class="tab active" data-category="all">الكل</button>
-    <button class="tab" data-category="gypsum">ديكورات جبسية</button>
-    <button class="tab" data-category="marble">بديل الرخام</button>
-    <button class="tab" data-category="ceiling">أسقف مستعارة</button>
-    <button class="tab" data-category="lighting">نجف وإضاءة</button>
-  </nav>
-
-  <main class="gallery-container">
-    <div id="galleryGrid" class="gallery-grid"></div>
-    <div id="emptyState" class="empty-state hidden">
-      <p>لا توجد أعمال مضافة في هذا القسم حالياً.</p>
-      <span>اضغط على "+ إضافة عمل" بالاعلى لإضافة صور من الاستوديو.</span>
-    </div>
-  </main>
-
-  <!-- نافذة إضافة عمل جديد -->
-  <div id="addModal" class="modal hidden">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2>إضافة عمل جديد</h2>
-        <button id="closeAddModalBtn" class="close-btn">&times;</button>
+  <div class="app-container">
+    <header class="header">
+      <div class="brand">
+        <h1>محمد دبوان</h1>
+        <p>لأعمال الديكورات الجبسية والبديل بأنواعه</p>
       </div>
+      <button type="button" class="btn-add" id="openModalBtn">+ إضافة عمل</button>
+    </header>
+
+    <nav class="categories-bar" id="categoriesBar">
+      <button type="button" class="cat-btn active" data-category="الكل">الكل</button>
+      <button type="button" class="cat-btn" data-category="ديكورات جبسية">ديكورات جبسية</button>
+      <button type="button" class="cat-btn" data-category="بديل الرخام">بديل الرخام</button>
+      <button type="button" class="cat-btn" data-category="أسقف مستعارة">أسقف مستعارة</button>
+    </nav>
+
+    <main class="works-grid" id="worksContainer"></main>
+  </div>
+
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h2>إضافة عمل جديد</h2>
       <form id="workForm">
         <div class="form-group">
-          <label>اختر القسم:</label>
+          <label for="workCategory">القسم</label>
           <select id="workCategory" required>
-            <option value="gypsum">ديكورات جبسية</option>
-            <option value="marble">بديل الرخام</option>
-            <option value="ceiling">أسقف مستعارة</option>
-            <option value="lighting">نجف وإضاءة</option>
+            <option value="ديكورات جبسية">ديكورات جبسية</option>
+            <option value="بديل الرخام">بديل الرخام</option>
+            <option value="أسقف مستعارة">أسقف مستعارة</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label>عنوان أو وصف العمل (اختياري):</label>
-          <input type="text" id="workTitle" placeholder="مثال: ديكور شاشة بلازما مع إضاءة مخفية">
+          <label for="workTitle">عنوان العمل (اختياري)</label>
+          <input type="text" id="workTitle" placeholder="اختياري" />
         </div>
 
         <div class="form-group">
-          <label>اختر الصور من الجوال (يمكنك تحديد أكثر من صورة):</label>
-          <input type="file" id="workImages" accept="image/*" multiple required>
+          <label for="workImage">اختر صورة من الاستوديو</label>
+          <input type="file" id="workImage" accept="image/*" required />
         </div>
 
-        <button type="submit" id="saveBtn" class="btn-gold full-width">حفظ في المعرض</button>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="closeModalBtn">إلغاء</button>
+          <button type="submit" class="btn-save">حفظ</button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- نافذة عرض الصورة بملء الشاشة -->
-  <div id="lightboxModal" class="lightbox hidden">
-    <button id="closeLightboxBtn" class="lightbox-close">&times;</button>
-    <img id="lightboxImg" src="" alt="صورة العمل">
-    <div class="lightbox-footer">
-      <div class="lightbox-info">
-        <span id="lightboxBadge" class="badge"></span>
-        <p id="lightboxTitle"></p>
-      </div>
-      <button id="deleteWorkBtn" class="btn-danger">حذف الصورة</button>
-    </div>
-  </div>
+  <script>
+    const STORAGE_KEY = "decorapp_works_storage_v2";
+    let activeCategory = "الكل";
 
-  <script src="app.js"></script>
+    const worksContainer = document.getElementById("worksContainer");
+    const categoriesBar = document.getElementById("categoriesBar");
+    const addModal = document.getElementById("addModal");
+    const openModalBtn = document.getElementById("openModalBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const workForm = document.getElementById("workForm");
+    const workCategorySelect = document.getElementById("workCategory");
+    const workTitleInput = document.getElementById("workTitle");
+    const workImageInput = document.getElementById("workImage");
+
+    function loadWorks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function persistWorks(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function readFileAsRawDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => resolve(event.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getSelectedCategoryValue() {
+      const selectVal = workCategorySelect && workCategorySelect.value ? workCategorySelect.value.trim() : "";
+      if (selectVal) return selectVal;
+      if (activeCategory && activeCategory !== "الكل") return activeCategory.trim();
+      return "ديكورات جبسية";
+    }
+
+    function openModal() {
+      const defaultCat = activeCategory !== "الكل" ? activeCategory : "ديكورات جبسية";
+      workCategorySelect.value = defaultCat;
+      addModal.classList.add("open");
+    }
+
+    function closeModal() {
+      addModal.classList.remove("open");
+      workForm.reset();
+      workCategorySelect.value = activeCategory !== "الكل" ? activeCategory : "ديكورات جبسية";
+    }
+
+    function renderWorks() {
+      const allWorks = loadWorks();
+      const filteredWorks =
+        activeCategory === "الكل"
+          ? allWorks
+          : allWorks.filter((item) => (item.category || "").trim() === activeCategory.trim());
+
+      if (filteredWorks.length === 0) {
+        worksContainer.innerHTML = `
+          <div class="empty-state">
+            <h2>لا توجد أعمال مضافة في هذا القسم حالياً.</h2>
+            <p>اضغط على "+ إضافة عمل" بالأعلى لإضافة صور من الاستوديو.</p>
+          </div>
+        `;
+        return;
+      }
+
+      worksContainer.innerHTML = filteredWorks
+        .map((item) => {
+          const catLabel = (item.category || "ديكورات جبسية").trim();
+          const titleLabel = (item.title || catLabel).trim();
+          return `
+            <article class="work-card">
+              <img src="${item.image}" alt="${titleLabel}" />
+              <div class="work-overlay">
+                <div class="work-meta">
+                  <span class="work-cat">${catLabel}</span>
+                  <span class="work-title">${titleLabel}</span>
+                </div>
+                <button type="button" class="delete-btn" data-id="${item.id}">حذف</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      worksContainer.querySelectorAll(".delete-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const updated = loadWorks().filter((item) => item.id !== id);
+          persistWorks(updated);
+          renderWorks();
+        });
+      });
+    }
+
+    categoriesBar.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        categoriesBar.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = (btn.getAttribute("data-category") || "الكل").trim();
+        if (activeCategory !== "الكل") {
+          workCategorySelect.value = activeCategory;
+        }
+        renderWorks();
+      });
+    });
+
+    openModalBtn.addEventListener("click", openModal);
+    closeModalBtn.addEventListener("click", closeModal);
+
+    addModal.addEventListener("click", (e) => {
+      if (e.target === addModal) {
+        closeModal();
+      }
+    });
+
+    workForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = workImageInput.files[0];
+      if (!file) return;
+
+      const chosenCategory = getSelectedCategoryValue();
+      const chosenTitle = workTitleInput.value.trim();
+
+      try {
+        const rawImageDataUrl = await readFileAsRawDataUrl(file);
+        const currentWorks = loadWorks();
+
+        currentWorks.unshift({
+          id: String(Date.now()),
+          category: chosenCategory,
+          title: chosenTitle,
+          image: rawImageDataUrl
+        });
+
+        persistWorks(currentWorks);
+        closeModal();
+        renderWorks();
+      } catch (err) {
+        alert("تعذر قراءة الصورة، جرّب صورة أخرى.");
+      }
+    });
+
+    (function setupDynamicManifestWithIcon() {
+      const iconUrl = new URL("icon.png", window.location.href).href;
+      const manifestData = {
+        name: "محمد دبوان",
+        short_name: "محمد دبوان",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#0d0d0d",
+        theme_color: "#0d0d0d",
+        icons: [
+          {
+            src: iconUrl,
+            sizes: "192x192",
+            type: "image/png",
+            purpose: "any"
+          },
+          {
+            src: iconUrl,
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable"
+          }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifestData)], {
+        type: "application/manifest+json"
+      });
+      const blobUrl = URL.createObjectURL(blob);
+      const manifestLink = document.getElementById("dynamicManifest");
+      if (manifestLink) {
+        manifestLink.setAttribute("href", blobUrl);
+      }
+    })();
+
+    renderWorks();
+  </script>
 </body>
 </html>
