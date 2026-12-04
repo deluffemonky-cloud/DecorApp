@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>محمد دبوان | لأعمال الديكورات الجبسية والبديل بأنواعه</title>
-  <meta name="theme-color" content="#121417" />
+  <meta name="theme-color" content="#09090b" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
@@ -16,8 +16,8 @@
     }
 
     body {
-      background-color: #121417;
-      color: #f3f4f6;
+      background-color: #09090b;
+      color: #f4f4f5;
       font-family: Tahoma, Arial, sans-serif;
       padding: 20px 14px 50px;
       line-height: 1.5;
@@ -30,6 +30,10 @@
 
     .header {
       margin-bottom: 16px;
+      padding: 14px 16px;
+      background-color: #111114;
+      border: 1px solid #27272a;
+      border-radius: 14px;
     }
 
     .header h1 {
@@ -40,7 +44,8 @@
 
     .header p {
       font-size: 15px;
-      color: #d1d5db;
+      color: #facc15;
+      font-weight: bold;
     }
 
     .add-row {
@@ -48,14 +53,18 @@
     }
 
     .add-btn {
-      background-color: #facc15;
-      color: #111827;
+      background: linear-gradient(135deg, #f97316, #eab308);
+      color: #09090b;
       border: none;
       padding: 9px 20px;
       border-radius: 999px;
       font-size: 14px;
       font-weight: bold;
       cursor: pointer;
+    }
+
+    .add-btn:hover {
+      filter: brightness(1.06);
     }
 
     .filters {
@@ -66,9 +75,9 @@
     }
 
     .filter-btn {
-      background-color: #1f2329;
-      color: #e5e7eb;
-      border: 1px solid #374151;
+      background-color: #141418;
+      color: #e4e4e7;
+      border: 1px solid #2e2e36;
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 14px;
@@ -76,33 +85,49 @@
       cursor: pointer;
     }
 
+    .filter-btn:hover {
+      background-color: #1c1c22;
+      border-color: #f97316;
+    }
+
     .filter-btn.active {
-      background-color: #facc15;
-      color: #111827;
+      background: linear-gradient(135deg, #eab308, #f97316);
+      color: #09090b;
       border-color: #facc15;
     }
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
+      }
     }
 
     .card {
       position: relative;
-      background-color: #1a1d22;
-      border-radius: 12px;
+      background-color: #111114;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid #2d323b;
+      border: 1px solid #27272a;
       aspect-ratio: 1 / 1;
+      max-width: 100%;
     }
 
     .card img {
       width: 100%;
       height: 100%;
+      max-width: 100%;
+      max-height: 100%;
       object-fit: cover;
       display: block;
       cursor: pointer;
+      filter: brightness(0.84) contrast(1.05);
     }
 
     .card-overlay {
@@ -112,7 +137,7 @@
       flex-direction: column;
       justify-content: flex-end;
       padding: 12px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent 45%);
+      background: linear-gradient(to top, rgba(9, 9, 11, 0.9), rgba(9, 9, 11, 0.14) 50%, transparent);
       pointer-events: none;
     }
 
@@ -124,16 +149,17 @@
 
     .card-cat {
       font-size: 12px;
-      color: #fde047;
+      color: #fb923c;
+      font-weight: bold;
     }
 
     .delete-btn {
       position: absolute;
       bottom: 12px;
       left: 12px;
-      background-color: #dc2626;
-      color: #ffffff;
-      border: none;
+      background-color: #270c11;
+      color: #fca5a5;
+      border: 1px solid #7f1d1d;
       border-radius: 8px;
       padding: 5px 11px;
       font-size: 12px;
@@ -142,20 +168,24 @@
       pointer-events: auto;
     }
 
+    .delete-btn:hover {
+      background-color: #3b1118;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
       padding: 40px 16px;
-      color: #9ca3af;
-      background-color: #1a1d22;
+      color: #a1a1aa;
+      background-color: #111114;
       border-radius: 12px;
-      border: 1px dashed #374151;
+      border: 1px dashed #3f3f46;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.75);
+      background-color: rgba(0, 0, 0, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
@@ -170,8 +200,8 @@
     .modal {
       width: 100%;
       max-width: 400px;
-      background-color: #1a1d22;
-      border: 1px solid #374151;
+      background-color: #121216;
+      border: 1px solid #3f3f46;
       border-radius: 14px;
       padding: 18px;
     }
@@ -179,7 +209,7 @@
     .modal h2 {
       font-size: 18px;
       margin-bottom: 12px;
-      color: #ffffff;
+      color: #facc15;
     }
 
     .form-group {
@@ -190,7 +220,7 @@
       display: block;
       margin-bottom: 5px;
       font-size: 14px;
-      color: #e5e7eb;
+      color: #e4e4e7;
     }
 
     .form-group input[type="text"],
@@ -199,8 +229,8 @@
       width: 100%;
       padding: 9px;
       border-radius: 8px;
-      border: 1px solid #4b5563;
-      background-color: #121417;
+      border: 1px solid #3f3f46;
+      background-color: #09090b;
       color: #ffffff;
       font-size: 14px;
     }
@@ -213,9 +243,9 @@
     }
 
     .btn-cancel {
-      background-color: #374151;
-      color: #ffffff;
-      border: none;
+      background-color: #1f1f24;
+      color: #e4e4e7;
+      border: 1px solid #3f3f46;
       padding: 8px 14px;
       border-radius: 8px;
       cursor: pointer;
@@ -223,8 +253,8 @@
     }
 
     .btn-save {
-      background-color: #facc15;
-      color: #111827;
+      background: linear-gradient(135deg, #f97316, #eab308);
+      color: #09090b;
       border: none;
       padding: 8px 16px;
       border-radius: 8px;
@@ -235,7 +265,7 @@
     .viewer-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.9);
+      background-color: rgba(0, 0, 0, 0.94);
       display: none;
       align-items: center;
       justify-content: center;
@@ -250,6 +280,8 @@
     .viewer-backdrop img {
       max-width: 95vw;
       max-height: 88vh;
+      width: auto;
+      height: auto;
       border-radius: 10px;
       object-fit: contain;
     }
