@@ -4,196 +4,177 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>محمد دبوان | لأعمال الديكورات الجبسية والبديل بأنواعه</title>
-  <meta name="theme-color" content="#0d0d0d" />
-  <link id="dynamicManifest" rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#121417" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
   <style>
-    :root {
-      --bg: #0d0d0d;
-      --surface: #171717;
-      --surface-2: #222222;
-      --text: #f5f5f5;
-      --muted: #a3a3a3;
-      --accent: #eab308;
-      --accent-text: #111111;
-      --border: #2c2c2c;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 20px 16px 48px;
+      background-color: #181a1f;
+      color: #f3f4f6;
+      font-family: Tahoma, Arial, sans-serif;
+      padding: 24px 16px 60px;
+      line-height: 1.6;
     }
 
-    .app-container {
-      max-width: 960px;
+    .container {
+      max-width: 1100px;
       margin: 0 auto;
     }
 
     .header {
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 16px;
+      color: #d1d5db;
+    }
+
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
-    .brand h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .brand p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .btn-add {
-      background: var(--accent);
-      color: var(--accent-text);
-      border: none;
-      border-radius: 10px;
-      padding: 11px 18px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .categories-bar {
+    .filters {
       display: flex;
+      flex-wrap: wrap;
       gap: 10px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 22px;
-      scrollbar-width: thin;
     }
 
-    .cat-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 999px;
+    .filter-btn {
+      background-color: #2b2f36;
+      color: #e5e7eb;
+      border: 1px solid #3c414b;
       padding: 8px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      white-space: nowrap;
+      border-radius: 999px;
       cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.2s ease;
     }
 
-    .cat-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
+    .filter-btn:hover {
+      background-color: #373c46;
     }
 
-    .works-grid {
+    .filter-btn.active {
+      background-color: #facc15;
+      color: #111827;
+      border-color: #facc15;
+    }
+
+    .add-btn {
+      background-color: #facc15;
+      color: #111827;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background-color: #eab308;
+    }
+
+    .gallery {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
     }
 
-    @media (min-width: 700px) {
-      .works-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .work-card {
+    .card {
       position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background-color: #22252b;
+      border-radius: 14px;
       overflow: hidden;
+      border: 1px solid #323741;
       aspect-ratio: 1 / 1;
     }
 
-    .work-card img {
+    .card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      background: var(--surface-2);
+      cursor: pointer;
     }
 
-    .work-overlay {
+    .card-overlay {
       position: absolute;
-      inset: auto 0 0 0;
-      padding: 24px 10px 10px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .work-meta {
+      inset: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+      justify-content: flex-end;
+      padding: 14px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.05) 55%, transparent);
+      pointer-events: none;
     }
 
-    .work-cat {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .card-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #ffffff;
     }
 
-    .work-title {
-      font-size: 0.82rem;
-      color: #e5e5e5;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .card-cat {
+      font-size: 13px;
+      color: #fde047;
     }
 
     .delete-btn {
-      background: rgba(20, 20, 20, 0.85);
-      color: #f87171;
-      border: 1px solid rgba(248, 113, 113, 0.35);
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background-color: rgba(185, 28, 28, 0.92);
+      color: #ffffff;
+      border: none;
       border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.72rem;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: bold;
       cursor: pointer;
-      flex-shrink: 0;
+      pointer-events: auto;
+    }
+
+    .delete-btn:hover {
+      background-color: #dc2626;
     }
 
     .empty-state {
-      text-align: center;
-      padding: 56px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
       grid-column: 1 / -1;
-    }
-
-    .empty-state h2 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .empty-state p {
-      color: var(--muted);
-      font-size: 0.92rem;
+      text-align: center;
+      padding: 50px 20px;
+      color: #9ca3af;
+      background-color: #22252b;
+      border-radius: 14px;
+      border: 1px dashed #3c414b;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background-color: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -207,16 +188,17 @@
 
     .modal {
       width: 100%;
-      max-width: 430px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      max-width: 420px;
+      background-color: #22252b;
+      border: 1px solid #3c414b;
       border-radius: 16px;
       padding: 20px;
     }
 
     .modal h2 {
-      font-size: 1.15rem;
+      font-size: 18px;
       margin-bottom: 14px;
+      color: #ffffff;
     }
 
     .form-group {
@@ -225,20 +207,21 @@
 
     .form-group label {
       display: block;
-      font-size: 0.88rem;
-      color: var(--muted);
       margin-bottom: 6px;
+      font-size: 14px;
+      color: #e5e7eb;
     }
 
-    .form-group input,
-    .form-group select {
+    .form-group input[type="text"],
+    .form-group select,
+    .form-group input[type="file"] {
       width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+      padding: 10px;
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
+      border: 1px solid #4b5563;
+      background-color: #181a1f;
+      color: #ffffff;
+      font-size: 14px;
     }
 
     .modal-actions {
@@ -249,49 +232,73 @@
     }
 
     .btn-cancel {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background-color: #374151;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
       border-radius: 10px;
-      padding: 10px 16px;
       cursor: pointer;
+      font-weight: bold;
     }
 
     .btn-save {
-      background: var(--accent);
-      color: var(--accent-text);
+      background-color: #facc15;
+      color: #111827;
       border: none;
+      padding: 9px 18px;
       border-radius: 10px;
-      padding: 10px 18px;
-      font-weight: 700;
       cursor: pointer;
+      font-weight: bold;
+    }
+
+    .viewer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .viewer-backdrop.open {
+      display: flex;
+    }
+
+    .viewer-backdrop img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      object-fit: contain;
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
+  <div class="container">
     <header class="header">
-      <div class="brand">
-        <h1>محمد دبوان</h1>
-        <p>لأعمال الديكورات الجبسية والبديل بأنواعه</p>
-      </div>
-      <button type="button" class="btn-add" id="openModalBtn">+ إضافة عمل</button>
+      <h1>محمد دبوان</h1>
+      <p>لأعمال الديكورات الجبسية والبديل بأنواعه</p>
     </header>
 
-    <nav class="categories-bar" id="categoriesBar">
-      <button type="button" class="cat-btn active" data-category="الكل">الكل</button>
-      <button type="button" class="cat-btn" data-category="ديكورات جبسية">ديكورات جبسية</button>
-      <button type="button" class="cat-btn" data-category="بديل الرخام">بديل الرخام</button>
-      <button type="button" class="cat-btn" data-category="أسقف مستعارة">أسقف مستعارة</button>
-    </nav>
+    <div class="toolbar">
+      <button type="button" class="add-btn" id="openModalBtn">+ إضافة عمل</button>
 
-    <main class="works-grid" id="worksContainer"></main>
+      <div class="filters" id="filtersContainer">
+        <button type="button" class="filter-btn active" data-category="الكل">الكل</button>
+        <button type="button" class="filter-btn" data-category="ديكورات جبسية">ديكورات جبسية</button>
+        <button type="button" class="filter-btn" data-category="بديل الرخام">بديل الرخام</button>
+        <button type="button" class="filter-btn" data-category="أسقف مستعارة">أسقف مستعارة</button>
+      </div>
+    </div>
+
+    <main class="gallery" id="galleryContainer"></main>
   </div>
 
-  <div class="modal-backdrop" id="addModal">
+  <div class="modal-backdrop" id="addModalBackdrop">
     <div class="modal">
       <h2>إضافة عمل جديد</h2>
-      <form id="workForm">
+      <form id="addWorkForm">
         <div class="form-group">
           <label for="workCategory">القسم</label>
           <select id="workCategory" required>
@@ -303,209 +310,284 @@
 
         <div class="form-group">
           <label for="workTitle">عنوان العمل (اختياري)</label>
-          <input type="text" id="workTitle" placeholder="اختياري" />
+          <input type="text" id="workTitle" placeholder="مثال: ديكور صالة حديث" />
         </div>
 
         <div class="form-group">
-          <label for="workImage">اختر صورة من الاستوديو</label>
+          <label for="workImage">اختر الصورة</label>
           <input type="file" id="workImage" accept="image/*" required />
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="btn-cancel" id="closeModalBtn">إلغاء</button>
-          <button type="submit" class="btn-save">حفظ</button>
+          <button type="button" class="btn-cancel" id="cancelModalBtn">إلغاء</button>
+          <button type="submit" class="btn-save" id="saveWorkBtn">حفظ</button>
         </div>
       </form>
     </div>
   </div>
 
+  <div class="viewer-backdrop" id="viewerBackdrop">
+    <img id="viewerImg" src="" alt="معاينة العمل" />
+  </div>
+
   <script>
-    const STORAGE_KEY = "decorapp_works_storage_v2";
-    let activeCategory = "الكل";
+    const DB_NAME = 'DecorAppDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'works';
 
-    const worksContainer = document.getElementById("worksContainer");
-    const categoriesBar = document.getElementById("categoriesBar");
-    const addModal = document.getElementById("addModal");
-    const openModalBtn = document.getElementById("openModalBtn");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const workForm = document.getElementById("workForm");
-    const workCategorySelect = document.getElementById("workCategory");
-    const workTitleInput = document.getElementById("workTitle");
-    const workImageInput = document.getElementById("workImage");
+    const CATEGORIES = ['الكل', 'ديكورات جبسية', 'بديل الرخام', 'أسقف مستعارة'];
+    let currentCategory = 'الكل';
+    let dbInstance = null;
 
-    function loadWorks() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (err) {
-        return [];
-      }
-    }
+    const galleryContainer = document.getElementById('galleryContainer');
+    const filtersContainer = document.getElementById('filtersContainer');
+    const addModalBackdrop = document.getElementById('addModalBackdrop');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const addWorkForm = document.getElementById('addWorkForm');
+    const saveWorkBtn = document.getElementById('saveWorkBtn');
+    const workCategorySelect = document.getElementById('workCategory');
+    const workTitleInput = document.getElementById('workTitle');
+    const workImageInput = document.getElementById('workImage');
+    const viewerBackdrop = document.getElementById('viewerBackdrop');
+    const viewerImg = document.getElementById('viewerImg');
 
-    function persistWorks(items) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    }
-
-    function readFileAsRawDataUrl(file) {
+    function openDB() {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (event) => resolve(event.target.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        if (dbInstance) {
+          resolve(dbInstance);
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = (event) => {
+          dbInstance = event.target.result;
+          resolve(dbInstance);
+        };
+        request.onerror = () => {
+          reject(request.error || new Error('تعذر فتح قاعدة البيانات المحلية'));
+        };
       });
     }
 
-    function getSelectedCategoryValue() {
-      const selectVal = workCategorySelect && workCategorySelect.value ? workCategorySelect.value.trim() : "";
-      if (selectVal) return selectVal;
-      if (activeCategory && activeCategory !== "الكل") return activeCategory.trim();
-      return "ديكورات جبسية";
+    async function getAllWorks() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const request = store.getAll();
+        request.onsuccess = () => {
+          const items = Array.isArray(request.result) ? request.result : [];
+          items.sort((a, b) => (b.id || 0) - (a.id || 0));
+          resolve(items);
+        };
+        request.onerror = () => {
+          reject(request.error || new Error('تعذر قراءة الأعمال'));
+        };
+      });
     }
 
-    function openModal() {
-      const defaultCat = activeCategory !== "الكل" ? activeCategory : "ديكورات جبسية";
-      workCategorySelect.value = defaultCat;
-      addModal.classList.add("open");
+    async function saveWorkItem(item) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const request = store.put(item);
+        request.onsuccess = () => resolve();
+        request.onerror = () => {
+          const err = request.error;
+          if (err && (err.name === 'QuotaExceededError' || err.name === 'NS_ERROR_DOM_QUOTA_REACHED')) {
+            reject(new Error('QUOTA_EXCEEDED'));
+          } else {
+            reject(err || new Error('تعذر حفظ العمل'));
+          }
+        };
+      });
     }
 
-    function closeModal() {
-      addModal.classList.remove("open");
-      workForm.reset();
-      workCategorySelect.value = activeCategory !== "الكل" ? activeCategory : "ديكورات جبسية";
+    async function deleteWorkItem(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const request = store.delete(id);
+        request.onsuccess = () => resolve();
+        request.onerror = () => {
+          reject(request.error || new Error('تعذر حذف العمل'));
+        };
+      });
     }
 
-    function renderWorks() {
-      const allWorks = loadWorks();
-      const filteredWorks =
-        activeCategory === "الكل"
-          ? allWorks
-          : allWorks.filter((item) => (item.category || "").trim() === activeCategory.trim());
+    function normalizeCategory(cat) {
+      if (cat === 'ديكورات جبسية' || cat === 'بديل الرخام' || cat === 'أسقف مستعارة') {
+        return cat;
+      }
+      return 'ديكورات جبسية';
+    }
 
-      if (filteredWorks.length === 0) {
-        worksContainer.innerHTML = `
-          <div class="empty-state">
-            <h2>لا توجد أعمال مضافة في هذا القسم حالياً.</h2>
-            <p>اضغط على "+ إضافة عمل" بالأعلى لإضافة صور من الاستوديو.</p>
-          </div>
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function renderGallery() {
+      try {
+        const allWorks = await getAllWorks();
+        const filteredWorks =
+          currentCategory === 'الكل'
+            ? allWorks
+            : allWorks.filter((item) => normalizeCategory(item.category) === currentCategory);
+
+        galleryContainer.innerHTML = '';
+
+        if (filteredWorks.length === 0) {
+          galleryContainer.innerHTML = `
+            <div class="empty-state">
+              لا توجد أعمال معروضة في قسم "${escapeHtml(currentCategory)}" حالياً.
+            </div>
+          `;
+          return;
+        }
+
+        filteredWorks.forEach((item) => {
+          const cat = normalizeCategory(item.category);
+          const titleText = (item.title && item.title.trim()) ? item.title.trim() : cat;
+          const imgSrc = item.imageBlob instanceof Blob ? URL.createObjectURL(item.imageBlob) : (item.imageData || '');
+
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" />
+            <div class="card-overlay">
+              <div class="card-title">${escapeHtml(titleText)}</div>
+              <div class="card-cat">${escapeHtml(cat)}</div>
+              <button type="button" class="delete-btn" data-id="${item.id}">حذف</button>
+            </div>
+          `;
+
+          const imgEl = card.querySelector('img');
+          imgEl.addEventListener('click', () => {
+            viewerImg.src = imgSrc;
+            viewerBackdrop.classList.add('open');
+          });
+
+          const delBtn = card.querySelector('.delete-btn');
+          delBtn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const itemId = Number(delBtn.getAttribute('data-id'));
+            await deleteWorkItem(itemId);
+            await renderGallery();
+          });
+
+          galleryContainer.appendChild(card);
+        });
+      } catch (err) {
+        console.error(err);
+        galleryContainer.innerHTML = `
+          <div class="empty-state">حدث خطأ أثناء تحميل المعرض من ذاكرة المتصفح.</div>
         `;
+      }
+    }
+
+    filtersContainer.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+
+      const selectedCat = btn.getAttribute('data-category');
+      if (!CATEGORIES.includes(selectedCat)) return;
+
+      currentCategory = selectedCat;
+      document.querySelectorAll('.filter-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-category') === currentCategory);
+      });
+
+      await renderGallery();
+    });
+
+    openModalBtn.addEventListener('click', () => {
+      if (currentCategory !== 'الكل') {
+        workCategorySelect.value = currentCategory;
+      }
+      addModalBackdrop.classList.add('open');
+    });
+
+    cancelModalBtn.addEventListener('click', () => {
+      addModalBackdrop.classList.remove('open');
+      addWorkForm.reset();
+    });
+
+    addModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === addModalBackdrop) {
+        addModalBackdrop.classList.remove('open');
+        addWorkForm.reset();
+      }
+    });
+
+    viewerBackdrop.addEventListener('click', () => {
+      viewerBackdrop.classList.remove('open');
+      viewerImg.src = '';
+    });
+
+    addWorkForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const file = workImageInput.files && workImageInput.files[0];
+      if (!file) {
+        alert('يرجى اختيار صورة أولاً');
         return;
       }
 
-      worksContainer.innerHTML = filteredWorks
-        .map((item) => {
-          const catLabel = (item.category || "ديكورات جبسية").trim();
-          const titleLabel = (item.title || catLabel).trim();
-          return `
-            <article class="work-card">
-              <img src="${item.image}" alt="${titleLabel}" />
-              <div class="work-overlay">
-                <div class="work-meta">
-                  <span class="work-cat">${catLabel}</span>
-                  <span class="work-title">${titleLabel}</span>
-                </div>
-                <button type="button" class="delete-btn" data-id="${item.id}">حذف</button>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
+      const selectedCat = normalizeCategory(workCategorySelect.value);
+      const customTitle = workTitleInput.value.trim();
 
-      worksContainer.querySelectorAll(".delete-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-id");
-          const updated = loadWorks().filter((item) => item.id !== id);
-          persistWorks(updated);
-          renderWorks();
+      saveWorkBtn.disabled = true;
+      saveWorkBtn.textContent = 'جاري الحفظ...';
+
+      try {
+        const newWork = {
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          category: selectedCat,
+          title: customTitle || selectedCat,
+          imageBlob: file
+        };
+
+        await saveWorkItem(newWork);
+        currentCategory = selectedCat;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-category') === currentCategory);
         });
+
+        addModalBackdrop.classList.remove('open');
+        addWorkForm.reset();
+        await renderGallery();
+      } catch (err) {
+        console.error(err);
+        if (err && err.message === 'QUOTA_EXCEEDED') {
+          alert('ذاكرة التخزين المتاحة على الجهاز امتلأت ولا يمكن إضافة المزيد من الصور حالياً.');
+        } else {
+          alert('حدث خطأ أثناء حفظ الصورة، حاول مرة أخرى.');
+        }
+      } finally {
+        saveWorkBtn.disabled = false;
+        saveWorkBtn.textContent = 'حفظ';
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    categoriesBar.querySelectorAll(".cat-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        categoriesBar.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = (btn.getAttribute("data-category") || "الكل").trim();
-        if (activeCategory !== "الكل") {
-          workCategorySelect.value = activeCategory;
-        }
-        renderWorks();
-      });
-    });
-
-    openModalBtn.addEventListener("click", openModal);
-    closeModalBtn.addEventListener("click", closeModal);
-
-    addModal.addEventListener("click", (e) => {
-      if (e.target === addModal) {
-        closeModal();
-      }
-    });
-
-    workForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const file = workImageInput.files[0];
-      if (!file) return;
-
-      const chosenCategory = getSelectedCategoryValue();
-      const chosenTitle = workTitleInput.value.trim();
-
-      try {
-        const rawImageDataUrl = await readFileAsRawDataUrl(file);
-        const currentWorks = loadWorks();
-
-        currentWorks.unshift({
-          id: String(Date.now()),
-          category: chosenCategory,
-          title: chosenTitle,
-          image: rawImageDataUrl
-        });
-
-        persistWorks(currentWorks);
-        closeModal();
-        renderWorks();
-      } catch (err) {
-        alert("تعذر قراءة الصورة، جرّب صورة أخرى.");
-      }
-    });
-
-    (function setupDynamicManifestWithIcon() {
-      const iconUrl = new URL("icon.png", window.location.href).href;
-      const manifestData = {
-        name: "محمد دبوان",
-        short_name: "محمد دبوان",
-        start_url: "./",
-        scope: "./",
-        display: "standalone",
-        background_color: "#0d0d0d",
-        theme_color: "#0d0d0d",
-        icons: [
-          {
-            src: iconUrl,
-            sizes: "192x192",
-            type: "image/png",
-            purpose: "any"
-          },
-          {
-            src: iconUrl,
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any maskable"
-          }
-        ]
-      };
-
-      const blob = new Blob([JSON.stringify(manifestData)], {
-        type: "application/manifest+json"
-      });
-      const blobUrl = URL.createObjectURL(blob);
-      const manifestLink = document.getElementById("dynamicManifest");
-      if (manifestLink) {
-        manifestLink.setAttribute("href", blobUrl);
-      }
-    })();
-
-    renderWorks();
+    renderGallery();
   </script>
 </body>
 </html>
