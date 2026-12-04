@@ -1,0 +1,9 @@
+{
+  "name": "محمد دبوان للديكور",
+  "short_name": "محمد دبوان",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0f11",
+  "theme_color": "#d4af37",
+  "orientation": "portrait"
+}

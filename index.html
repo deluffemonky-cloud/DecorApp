@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#121212">
+  <title>محمد دبوان | لأعمال الديكور والتصميم الداخلي</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <h1>محمد دبوان</h1>
+      <p>لأعمال الديكورات الجبسية والبديل بأنواعه</p>
+    </div>
+    <button id="openAddModalBtn" class="btn-gold">+ إضافة عمل</button>
+  </header>
+
+  <nav class="categories" id="categoryTabs">
+    <button class="tab active" data-category="all">الكل</button>
+    <button class="tab" data-category="gypsum">ديكورات جبسية</button>
+    <button class="tab" data-category="marble">بديل الرخام</button>
+    <button class="tab" data-category="ceiling">أسقف مستعارة</button>
+    <button class="tab" data-category="lighting">نجف وإضاءة</button>
+  </nav>
+
+  <main class="gallery-container">
+    <div id="galleryGrid" class="gallery-grid"></div>
+    <div id="emptyState" class="empty-state hidden">
+      <p>لا توجد أعمال مضافة في هذا القسم حالياً.</p>
+      <span>اضغط على "+ إضافة عمل" بالاعلى لإضافة صور من الاستوديو.</span>
+    </div>
+  </main>
+
+  <!-- نافذة إضافة عمل جديد -->
+  <div id="addModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>إضافة عمل جديد</h2>
+        <button id="closeAddModalBtn" class="close-btn">&times;</button>
+      </div>
+      <form id="workForm">
+        <div class="form-group">
+          <label>اختر القسم:</label>
+          <select id="workCategory" required>
+            <option value="gypsum">ديكورات جبسية</option>
+            <option value="marble">بديل الرخام</option>
+            <option value="ceiling">أسقف مستعارة</option>
+            <option value="lighting">نجف وإضاءة</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>عنوان أو وصف العمل (اختياري):</label>
+          <input type="text" id="workTitle" placeholder="مثال: ديكور شاشة بلازما مع إضاءة مخفية">
+        </div>
+
+        <div class="form-group">
+          <label>اختر الصور من الجوال (يمكنك تحديد أكثر من صورة):</label>
+          <input type="file" id="workImages" accept="image/*" multiple required>
+        </div>
+
+        <button type="submit" id="saveBtn" class="btn-gold full-width">حفظ في المعرض</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة عرض الصورة بملء الشاشة -->
+  <div id="lightboxModal" class="lightbox hidden">
+    <button id="closeLightboxBtn" class="lightbox-close">&times;</button>
+    <img id="lightboxImg" src="" alt="صورة العمل">
+    <div class="lightbox-footer">
+      <div class="lightbox-info">
+        <span id="lightboxBadge" class="badge"></span>
+        <p id="lightboxTitle"></p>
+      </div>
+      <button id="deleteWorkBtn" class="btn-danger">حذف الصورة</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
