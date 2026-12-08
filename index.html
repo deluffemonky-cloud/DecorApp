@@ -3,12 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محمد دبوان | لأعمال الديكورات الجبسية والبديل بأنواعه</title>
-  <meta name="theme-color" content="#09090b" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="apple-touch-icon" href="icon.png" />
+  <title>DecorApp — معرض أعمال الديكور والجبس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- مكتبات Firebase عبر CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
   <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-2: #1a2030;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f9;
+      --muted: #9aa4b8;
+      --accent: #e5a93c;
+      --accent-2: #c98a1e;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -16,35 +34,311 @@
     }
 
     body {
-      background-color: #09090b;
-      color: #f4f4f5;
-      font-family: Tahoma, Arial, sans-serif;
-      padding: 20px 14px 100px;
-      line-height: 1.5;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(229, 169, 60, 0.12), transparent 40%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 104px;
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 20px 16px;
     }
 
-    .header {
-      margin-bottom: 16px;
-      padding: 14px 16px;
-      background-color: #111114;
-      border: 1px solid #27272a;
-      border-radius: 14px;
+    header {
+      background: rgba(19, 23, 34, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
     }
 
-    .header h1 {
-      font-size: 26px;
-      color: #ffffff;
-      margin-bottom: 6px;
-      user-select: none;
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .designer-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+    }
+
+    .designer-tag span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn {
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(229, 169, 60, 0.45);
+    }
+
+    .btn-selected {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .header-subrow {
+    .cat-btn.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    .admin-panel {
+      background: var(--surface);
+      border: 1px solid rgba(229, 169, 60, 0.3);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .admin-panel.open {
+      display: block;
+    }
+
+    .admin-panel h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: 'Cairo', sans-serif;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(229, 169, 60, 0.35);
+    }
+
+    .card.picked {
+      border-color: var(--success);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 210px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(11, 13, 18, 0.82);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.86rem;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 16px 8px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .client-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(19, 23, 34, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 40;
+    }
+
+    .client-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -52,236 +346,15 @@
       flex-wrap: wrap;
     }
 
-    .header p {
-      font-size: 15px;
-      color: #facc15;
-      font-weight: bold;
-    }
-
-    .designer-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #18181b, #121216);
-      border: 1px solid #eab308;
-      color: #facc15;
-      font-size: 13px;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-      user-select: none;
-      cursor: pointer;
-    }
-
-    .designer-badge .en-name {
-      direction: ltr;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-      letter-spacing: 0.3px;
-    }
-
-    .mode-badge {
-      position: fixed;
-      bottom: 16px;
-      left: 16px;
-      font-size: 14px;
-      font-weight: bold;
-      padding: 8px 16px;
-      border-radius: 12px;
-      background-color: #141418;
-      color: #f4f4f5;
-      border: 1px solid #3f3f46;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-      z-index: 900;
-    }
-
-    .mode-badge.admin {
-      background-color: #291d06;
-      color: #facc15;
-      border-color: #eab308;
-    }
-
-    .add-row {
-      margin-bottom: 14px;
-      display: none;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .add-row.visible {
-      display: flex;
-    }
-
-    .add-btn {
-      background: linear-gradient(135deg, #f97316, #eab308);
-      color: #09090b;
-      border: none;
-      padding: 9px 20px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .add-btn:hover {
-      filter: brightness(1.06);
-    }
-
-    .logout-btn {
-      background-color: #18181b;
-      color: #e4e4e7;
-      border: 1px solid #3f3f46;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .filter-btn {
-      background-color: #141418;
-      color: #e4e4e7;
-      border: 1px solid #2e2e36;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .filter-btn:hover {
-      background-color: #1c1c22;
-      border-color: #f97316;
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(135deg, #eab308, #f97316);
-      color: #09090b;
-      border-color: #facc15;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .gallery {
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 18px;
-      }
-    }
-
-    .card {
-      position: relative;
-      background-color: #111114;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #27272a;
-      aspect-ratio: 1 / 1;
-      max-width: 100%;
-    }
-
-    .card img {
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: cover;
-      display: block;
-      cursor: pointer;
-      filter: brightness(0.84) contrast(1.05);
-    }
-
-    .card-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 12px;
-      background: linear-gradient(to top, rgba(9, 9, 11, 0.9), rgba(9, 9, 11, 0.14) 50%, transparent);
-      pointer-events: none;
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: bold;
-      color: #ffffff;
-    }
-
-    .card-cat {
-      font-size: 12px;
-      color: #fb923c;
-      font-weight: bold;
-    }
-
-    .delete-btn {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background-color: #270c11;
-      color: #fca5a5;
-      border: 1px solid #7f1d1d;
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-      pointer-events: auto;
-      display: none;
-    }
-
-    body.is-admin .delete-btn {
-      display: block;
-    }
-
-    .delete-btn:hover {
-      background-color: #3b1118;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 16px;
-      color: #a1a1aa;
-      background-color: #111114;
-      border-radius: 12px;
-      border: 1px dashed #3f3f46;
-    }
-
-    .footer {
-      margin-top: 28px;
-      padding: 12px 16px;
-      background-color: #111114;
-      border: 1px solid #27272a;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 1000;
+      z-index: 60;
     }
 
     .modal-backdrop.open {
@@ -289,607 +362,536 @@
     }
 
     .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       width: 100%;
-      max-width: 400px;
-      background-color: #121216;
-      border: 1px solid #3f3f46;
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .modal h2 {
-      font-size: 18px;
-      margin-bottom: 12px;
-      color: #facc15;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 14px;
-      color: #e4e4e7;
-    }
-
-    .form-group input[type="text"],
-    .form-group input[type="password"],
-    .form-group select,
-    .form-group input[type="file"] {
-      width: 100%;
-      padding: 9px;
-      border-radius: 8px;
-      border: 1px solid #3f3f46;
-      background-color: #09090b;
-      color: #ffffff;
-      font-size: 14px;
-    }
-
-    .form-hint {
-      margin-top: 5px;
-      font-size: 12px;
-      color: #a1a1aa;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      margin-top: 16px;
-    }
-
-    .btn-cancel {
-      background-color: #1f1f24;
-      color: #e4e4e7;
-      border: 1px solid #3f3f46;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .btn-save {
-      background: linear-gradient(135deg, #f97316, #eab308);
-      color: #09090b;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .viewer-backdrop {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.94);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 2000;
-    }
-
-    .viewer-backdrop.open {
-      display: flex;
-    }
-
-    .viewer-backdrop img {
-      max-width: 95vw;
+      max-width: 540px;
       max-height: 88vh;
-      width: auto;
-      height: auto;
-      border-radius: 10px;
-      object-fit: contain;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .picked-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .picked-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .picked-item img {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .picked-info {
+      flex: 1;
+    }
+
+    .picked-info strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .picked-info span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 80;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
     }
   </style>
 </head>
 <body>
+  <div id="toast" class="toast"></div>
+
   <div class="container">
-    <header class="header">
-      <h1 id="brandTitle">محمد دبوان</h1>
-      <div class="header-subrow">
-        <p>لأعمال الديكورات الجبسية والبديل بأنواعه</p>
-        <div class="designer-badge" id="designerBadge">
-          <span>تصميم</span>
-          <span>|</span>
-          <span class="en-name">esmail</span>
-        </div>
+    <header>
+      <div class="brand">
+        <h1>DecorApp</h1>
+        <p>معرض تصاميم الديكور والجبس والأسقف المستعارة</p>
+      </div>
+      <div class="header-actions">
+        <button id="adminToggleBtn" class="btn btn-secondary" type="button">وضع الإدارة</button>
+        <div class="designer-tag">Designed by <span>Esmail Dabwan</span></div>
       </div>
     </header>
 
-    <div class="add-row" id="adminControls">
-      <button type="button" class="add-btn" id="openModalBtn">+ إضافة عمل</button>
-      <button type="button" class="logout-btn" id="logoutAdminBtn">خروج من الإدارة</button>
-    </div>
+    <!-- لوحة إضافة عمل جديد -->
+    <section id="adminPanel" class="admin-panel">
+      <h2>إضافة تصميم جديد إلى المعرض</h2>
+      <form id="addWorkForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="workTitle">اسم التصميم</label>
+            <input id="workTitle" type="text" placeholder="مثال: سقف جبس بورد مخفي حديث" required />
+          </div>
+          <div class="field">
+            <label for="workCategory">القسم</label>
+            <select id="workCategory">
+              <option value="ديكورات جبس">ديكورات جبس</option>
+              <option value="أسقف مستعارة">أسقف مستعارة</option>
+              <option value="بديل الرخام والخشب">بديل الرخام والخشب</option>
+              <option value="إضاءات مخفية">إضاءات مخفية</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="workFile">رفع صورة من الجهاز</label>
+            <input id="workFile" type="file" accept="image/*" />
+          </div>
+          <div class="field">
+            <label for="workUrl">أو رابط صورة مباشر (اختياري)</label>
+            <input id="workUrl" type="url" placeholder="https://..." />
+          </div>
+        </div>
+        <div class="field" style="margin-top: 12px;">
+          <label for="workDesc">وصف مختصر للتصميم</label>
+          <textarea id="workDesc" rows="2" placeholder="تفاصيل الخامات والإضاءة والمكان المناسب..."></textarea>
+        </div>
+        <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="saveWorkBtn" class="btn btn-primary" type="submit">نشر التصميم</button>
+          <button id="logoutAdminBtn" class="btn btn-secondary" type="button">خروج من الإدارة</button>
+        </div>
+      </form>
+    </section>
 
-    <div class="filters" id="filtersContainer">
-      <button type="button" class="filter-btn active" data-category="الكل">الكل</button>
-      <button type="button" class="filter-btn" data-category="ديكورات جبسية">ديكورات جبسية</button>
-      <button type="button" class="filter-btn" data-category="بديل الرخام">بديل الرخام</button>
-      <button type="button" class="filter-btn" data-category="أسقف مستعارة">أسقف مستعارة</button>
-    </div>
-
-    <main class="gallery" id="galleryContainer"></main>
-
-    <footer class="footer">
-      <div class="designer-badge" id="footerDesignerBadge">
-        <span>تصميم</span>
-        <span>|</span>
-        <span class="en-name">esmail</span>
+    <!-- شريط الأقسام -->
+    <div class="filters-bar">
+      <div id="categories" class="categories">
+        <button class="cat-btn active" data-cat="الكل" type="button">الكل</button>
+        <button class="cat-btn" data-cat="ديكورات جبس" type="button">ديكورات جبس</button>
+        <button class="cat-btn" data-cat="أسقف مستعارة" type="button">أسقف مستعارة</button>
+        <button class="cat-btn" data-cat="بديل الرخام والخشب" type="button">بديل الرخام والخشب</button>
+        <button class="cat-btn" data-cat="إضاءات مخفية" type="button">إضاءات مخفية</button>
       </div>
+    </div>
+
+    <!-- شبكة الأعمال -->
+    <div id="worksGrid" class="grid"></div>
+
+    <footer>
+      Designed by <span>Esmail Dabwan</span> — DecorApp
     </footer>
   </div>
 
-  <button type="button" class="mode-badge" id="modeBadge">عرض فقط</button>
+  <!-- شريط تحديد الأعمال للزبون -->
+  <div class="client-bar">
+    <div class="client-bar-inner">
+      <div>
+        <strong>التصاميم المحددة للزبون:</strong>
+        <span id="pickedCount">0</span>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button id="openPickedModalBtn" class="btn btn-primary" type="button">عرض ومشاركة طلب الزبون</button>
+      </div>
+    </div>
+  </div>
 
-  <div class="modal-backdrop" id="authModalBackdrop">
+  <!-- نافذة كلمة مرور الإدارة -->
+  <div id="authModal" class="modal-backdrop">
     <div class="modal">
-      <h2>إدخال كلمة المرور</h2>
+      <div class="modal-header">
+        <h3>دخول الإدارة</h3>
+        <button class="btn btn-secondary" type="button" onclick="closeModal('authModal')">إغلاق</button>
+      </div>
       <form id="authForm">
-        <div class="form-group">
-          <label for="adminPinInput">اكتب كلمة المرور لإضافة أو إدارة الصور</label>
-          <input type="password" id="adminPinInput" placeholder="أدخل كلمة المرور" required />
-          <div class="form-hint">أي شخص يدخل الرابط يرى الصور الموجودة فقط بدون إضافة.</div>
+        <div class="field">
+          <label for="adminPassInput">أدخل كلمة المرور</label>
+          <input id="adminPassInput" type="password" placeholder="كلمة المرور" required />
         </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-cancel" id="cancelAuthBtn">إلغاء</button>
-          <button type="submit" class="btn-save">تأكيد</button>
+        <div style="margin-top: 14px; display: flex; gap: 8px;">
+          <button class="btn btn-primary" type="submit">تأكيد الدخول</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="addModalBackdrop">
+  <!-- نافذة التصاميم المحددة للزبون -->
+  <div id="pickedModal" class="modal-backdrop">
     <div class="modal">
-      <h2>إضافة عمل جديد</h2>
-      <form id="addWorkForm">
-        <div class="form-group">
-          <label for="workCategory">القسم</label>
-          <select id="workCategory" required>
-            <option value="ديكورات جبسية">ديكورات جبسية</option>
-            <option value="بديل الرخام">بديل الرخام</option>
-            <option value="أسقف مستعارة">أسقف مستعارة</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="workTitle">عنوان العمل (اختياري)</label>
-          <input type="text" id="workTitle" placeholder="مثال: ديكور صالة حديث" />
-        </div>
-
-        <div class="form-group">
-          <label for="workImage">اختر صورة أو عدة صور</label>
-          <input type="file" id="workImage" accept="image/*" multiple required />
-          <div class="form-hint" id="limitHint">الإضافة غير محدودة في كل قسم (بحسب مساحة التخزين المتاحة).</div>
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" class="btn-cancel" id="cancelModalBtn">إلغاء</button>
-          <button type="submit" class="btn-save" id="saveWorkBtn">حفظ</button>
-        </div>
-      </form>
+      <div class="modal-header">
+        <h3>التصاميم المحددة للزبون</h3>
+        <button class="btn btn-secondary" type="button" onclick="closeModal('pickedModal')">إغلاق</button>
+      </div>
+      <div id="pickedList" class="picked-list"></div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="copyOrderBtn" class="btn btn-primary" type="button">نسخ ملخص الطلب</button>
+        <button id="clearPickedBtn" class="btn btn-danger" type="button">مسح التحديد</button>
+      </div>
     </div>
-  </div>
-
-  <div class="viewer-backdrop" id="viewerBackdrop">
-    <img id="viewerImg" src="" alt="معاينة العمل" />
   </div>
 
   <script>
-    const DB_NAME = 'DecorAppDB';
-    const DB_VERSION = 1;
-    const STORE_NAME = 'works';
-    const LEGACY_STORAGE_KEYS = ['decorapp_works_storage_v2', 'decorapp_works_storage_v1', 'decorapp_works'];
-    const MIGRATION_DONE_KEY = 'decorapp_indexeddb_migrated_v1';
+    const firebaseConfig = {
+      apiKey: "AIzaSyCWOMZ-aLBH8sdzS-tV4BZVSc2HpkzxnHo",
+      authDomain: "decorapp-mohammed.firebaseapp.com",
+      projectId: "decorapp-mohammed",
+      storageBucket: "decorapp-mohammed.firebasestorage.app",
+      messagingSenderId: "1058058560544",
+      appId: "1:1058058560544:web:c4f1adfc99696861fac845",
+      measurementId: "G-BWXZXW9QJ5"
+    };
 
-    const ADMIN_PIN = 'esmail.cr7';
-    const ADMIN_SESSION_KEY = 'decorapp_admin_authorized_v1';
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const COLLECTION_NAME = "decor_works";
+    const CACHE_KEY = "decorapp_works_cache_v1";
+    const PICKED_KEY = "decorapp_picked_ids";
+    const ADMIN_PASS = "esmail.cr7";
 
-    const CATEGORIES = ['الكل', 'ديكورات جبسية', 'بديل الرخام', 'أسقف مستعارة'];
-    let currentCategory = 'الكل';
-    let dbInstance = null;
-    let idCounter = 0;
-    let isAdminMode = false;
-    let titleClickCount = 0;
+    let allWorks = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
+    let selectedCategory = "الكل";
+    let isAdmin = false;
+    let pickedIds = JSON.parse(localStorage.getItem(PICKED_KEY) || "[]");
 
-    const brandTitle = document.getElementById('brandTitle');
-    const modeBadge = document.getElementById('modeBadge');
-    const designerBadge = document.getElementById('designerBadge');
-    const footerDesignerBadge = document.getElementById('footerDesignerBadge');
-    const adminControls = document.getElementById('adminControls');
-    const authModalBackdrop = document.getElementById('authModalBackdrop');
-    const authForm = document.getElementById('authForm');
-    const adminPinInput = document.getElementById('adminPinInput');
-    const cancelAuthBtn = document.getElementById('cancelAuthBtn');
-    const logoutAdminBtn = document.getElementById('logoutAdminBtn');
+    const worksGrid = document.getElementById("worksGrid");
+    const adminPanel = document.getElementById("adminPanel");
+    const adminToggleBtn = document.getElementById("adminToggleBtn");
+    const pickedCountEl = document.getElementById("pickedCount");
 
-    const galleryContainer = document.getElementById('galleryContainer');
-    const filtersContainer = document.getElementById('filtersContainer');
-    const addModalBackdrop = document.getElementById('addModalBackdrop');
-    const openModalBtn = document.getElementById('openModalBtn');
-    const cancelModalBtn = document.getElementById('cancelModalBtn');
-    const addWorkForm = document.getElementById('addWorkForm');
-    const saveWorkBtn = document.getElementById('saveWorkBtn');
-    const workCategorySelect = document.getElementById('workCategory');
-    const workTitleInput = document.getElementById('workTitle');
-    const workImageInput = document.getElementById('workImage');
-    const limitHint = document.getElementById('limitHint');
-    const viewerBackdrop = document.getElementById('viewerBackdrop');
-    const viewerImg = document.getElementById('viewerImg');
-
-    function applyAdminUI(enabled) {
-      isAdminMode = Boolean(enabled);
-      document.body.classList.toggle('is-admin', isAdminMode);
-      adminControls.classList.toggle('visible', isAdminMode);
-      modeBadge.classList.toggle('admin', isAdminMode);
-      modeBadge.textContent = isAdminMode ? 'وضع الإدارة' : 'عرض فقط';
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    function initAdminAuth() {
-      const authorized = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-      applyAdminUI(authorized);
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
     }
 
-    function openAuthModal() {
-      adminPinInput.value = '';
-      authModalBackdrop.classList.add('open');
-      setTimeout(() => adminPinInput.focus(), 50);
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
-    function handleSecretTap() {
-      if (isAdminMode) return;
-      titleClickCount += 1;
-      if (titleClickCount >= 5) {
-        titleClickCount = 0;
-        openAuthModal();
+    function savePickedIds() {
+      localStorage.setItem(PICKED_KEY, JSON.stringify(pickedIds));
+      pickedCountEl.textContent = pickedIds.length;
+    }
+
+    function saveWorksCache(items) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(items));
+      } catch {
+        // تجاهل إذا تجاوز حجم الكاش المحلي مع بقاء البيانات في Firestore
       }
     }
 
-    brandTitle.addEventListener('click', handleSecretTap);
-    designerBadge.addEventListener('click', handleSecretTap);
-    footerDesignerBadge.addEventListener('click', handleSecretTap);
-
-    modeBadge.addEventListener('click', () => {
-      if (!isAdminMode) {
-        openAuthModal();
-      }
-    });
-
-    cancelAuthBtn.addEventListener('click', () => {
-      authModalBackdrop.classList.remove('open');
-      authForm.reset();
-    });
-
-    authModalBackdrop.addEventListener('click', (e) => {
-      if (e.target === authModalBackdrop) {
-        authModalBackdrop.classList.remove('open');
-        authForm.reset();
-      }
-    });
-
-    authForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (adminPinInput.value === ADMIN_PIN) {
-        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-        authModalBackdrop.classList.remove('open');
-        authForm.reset();
-        applyAdminUI(true);
+    function togglePickWork(id) {
+      if (pickedIds.includes(id)) {
+        pickedIds = pickedIds.filter((item) => item !== id);
+        showToast("تمت إزالة التصميم من تحديد الزبون");
       } else {
-        alert('كلمة المرور غير صحيحة.');
+        pickedIds.push(id);
+        showToast("تم تحديد التصميم للزبون");
       }
-    });
-
-    logoutAdminBtn.addEventListener('click', () => {
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      applyAdminUI(false);
-    });
-
-    function nextUniqueId() {
-      idCounter = (idCounter + 1) % 10000;
-      return Date.now() * 10000 + idCounter;
+      savePickedIds();
+      renderWorks();
     }
 
-    function openDB() {
+    function compressImageToDataUrl(file, maxWidth = 900, quality = 0.72) {
       return new Promise((resolve, reject) => {
-        if (dbInstance) {
-          resolve(dbInstance);
-          return;
-        }
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
-        request.onupgradeneeded = (event) => {
-          const db = event.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          }
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
         };
-        request.onsuccess = (event) => {
-          dbInstance = event.target.result;
-          resolve(dbInstance);
-        };
-        request.onerror = () => reject(request.error || new Error('تعذر فتح قاعدة البيانات'));
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
     }
 
-    async function getAllWorks() {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const request = store.getAll();
-        request.onsuccess = () => {
-          const items = Array.isArray(request.result) ? request.result : [];
-          items.sort((a, b) => (b.id || 0) - (a.id || 0));
-          resolve(items);
-        };
-        request.onerror = () => reject(request.error || new Error('تعذر قراءة الأعمال'));
-      });
-    }
+    function renderWorks() {
+      const filtered =
+        selectedCategory === "الكل"
+          ? allWorks
+          : allWorks.filter((item) => item.category === selectedCategory);
 
-    async function saveWorkItem(item) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const request = store.put(item);
-        request.onsuccess = () => resolve();
-        request.onerror = () => {
-          const err = request.error;
-          if (err && (err.name === 'QuotaExceededError' || err.name === 'NS_ERROR_DOM_QUOTA_REACHED')) {
-            reject(new Error('QUOTA_EXCEEDED'));
-          } else {
-            reject(err || new Error('تعذر حفظ العمل'));
-          }
-        };
-      });
-    }
-
-    async function deleteWorkItem(id) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        const request = store.delete(id);
-        request.onsuccess = () => resolve();
-        request.onerror = () => reject(request.error || new Error('تعذر حذف العمل'));
-      });
-    }
-
-    function normalizeCategory(cat) {
-      if (cat === 'ديكورات جبسية' || cat === 'بديل الرخام' || cat === 'أسقف مستعارة') {
-        return cat;
+      if (!filtered.length) {
+        worksGrid.innerHTML = `<div class="empty">لا توجد تصاميم معروضة في هذا القسم حالياً.</div>`;
+        return;
       }
-      return 'ديكورات جبسية';
+
+      worksGrid.innerHTML = filtered
+        .map((work) => {
+          const isPicked = pickedIds.includes(work.id);
+          return `
+            <article class="card ${isPicked ? "picked" : ""}">
+              <div class="card-img-wrap">
+                <img src="${work.image}" alt="${escapeHtml(work.title)}" loading="lazy" />
+                <span class="cat-tag">${escapeHtml(work.category || "ديكور")}</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">${escapeHtml(work.title)}</h3>
+                <p class="card-desc">${escapeHtml(work.description || "تصميم ديكور متقن جاهز للطلب والتنفيذ.")}</p>
+                <div class="card-actions">
+                  <button
+                    class="btn ${isPicked ? "btn-selected" : "btn-primary"}"
+                    type="button"
+                    onclick="togglePickWork('${work.id}')"
+                  >
+                    ${isPicked ? "محدد للزبون ✓" : "تحديد للزبون"}
+                  </button>
+                  ${
+                    isAdmin
+                      ? `<button class="btn btn-danger" type="button" onclick="deleteWork('${work.id}')">حذف</button>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
     }
 
     function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      const div = document.createElement("div");
+      div.textContent = text || "";
+      return div.innerHTML;
     }
 
-    async function updateLimitHint() {
+    async function deleteWork(id) {
+      if (!isAdmin) {
+        showToast("يلزم تسجيل الدخول كمسؤول أولاً");
+        return;
+      }
       try {
-        const allWorks = await getAllWorks();
-        limitHint.textContent = `إجمالي المحفوظ حالياً: ${allWorks.length} صورة (الإضافة مفتوحة وغير محدودة في كل قسم).`;
-      } catch (_) {
-        limitHint.textContent = 'الإضافة غير محدودة في كل قسم (بحسب مساحة التخزين المتاحة).';
+        await db.collection(COLLECTION_NAME).doc(id).delete();
+        pickedIds = pickedIds.filter((item) => item !== id);
+        savePickedIds();
+        showToast("تم حذف التصميم");
+      } catch {
+        showToast("تعذر حذف التصميم");
       }
     }
 
-    async function migrateLegacyStorageIfNeeded() {
-      try {
-        if (localStorage.getItem(MIGRATION_DONE_KEY) === '1') return;
-
-        const existingWorks = await getAllWorks();
-        const existingIds = new Set(existingWorks.map((w) => w.id));
-
-        for (const key of LEGACY_STORAGE_KEYS) {
-          const raw = localStorage.getItem(key);
-          if (!raw) continue;
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed) || parsed.length === 0) continue;
-
-          for (let i = 0; i < parsed.length; i++) {
-            const oldItem = parsed[i];
-            if (!oldItem || (!oldItem.imageData && !oldItem.image && !oldItem.src)) continue;
-
-            const normalizedCat = normalizeCategory(oldItem.category);
-            const itemId = Number(oldItem.id) || (Date.now() - i * 1000);
-            if (existingIds.has(itemId)) continue;
-
-            await saveWorkItem({
-              id: itemId,
-              category: normalizedCat,
-              title: (oldItem.title && String(oldItem.title).trim()) || normalizedCat,
-              imageData: oldItem.imageData || oldItem.image || oldItem.src
-            });
-            existingIds.add(itemId);
-          }
-        }
-
-        localStorage.setItem(MIGRATION_DONE_KEY, '1');
-      } catch (err) {
-        console.warn('تعذر ترحيل البيانات القديمة:', err);
-      }
-    }
-
-    async function renderGallery() {
-      try {
-        await migrateLegacyStorageIfNeeded();
-        const allWorks = await getAllWorks();
-        const filteredWorks =
-          currentCategory === 'الكل'
-            ? allWorks
-            : allWorks.filter((item) => normalizeCategory(item.category) === currentCategory);
-
-        galleryContainer.innerHTML = '';
-
-        if (filteredWorks.length === 0) {
-          galleryContainer.innerHTML = `
-            <div class="empty-state">
-              لا توجد أعمال معروضة في قسم "${escapeHtml(currentCategory)}" حالياً.
-            </div>
-          `;
-          return;
-        }
-
-        filteredWorks.forEach((item) => {
-          const cat = normalizeCategory(item.category);
-          const hasCustomTitle = item.title && item.title.trim() && item.title.trim() !== cat;
-          const titleText = hasCustomTitle ? item.title.trim() : '';
-          const imgSrc = item.imageBlob instanceof Blob ? URL.createObjectURL(item.imageBlob) : (item.imageData || '');
-
-          const card = document.createElement('div');
-          card.className = 'card';
-          card.innerHTML = `
-            <img src="${imgSrc}" alt="${escapeHtml(titleText || cat)}" loading="lazy" />
-            <div class="card-overlay">
-              ${titleText ? `<div class="card-title">${escapeHtml(titleText)}</div>` : ''}
-              <div class="card-cat">${escapeHtml(cat)}</div>
-              <button type="button" class="delete-btn" data-id="${item.id}">حذف</button>
-            </div>
-          `;
-
-          card.querySelector('img').addEventListener('click', () => {
-            viewerImg.src = imgSrc;
-            viewerBackdrop.classList.add('open');
-          });
-
-          card.querySelector('.delete-btn').addEventListener('click', async (e) => {
-            e.stopPropagation();
-            if (!isAdminMode) {
-              openAuthModal();
-              return;
+    // مزامنة الأعمال دون حذف أو مسح أي بيانات موجودة في Firestore
+    function listenToWorks() {
+      db.collection(COLLECTION_NAME)
+        .orderBy("createdAt", "desc")
+        .onSnapshot(
+          (snapshot) => {
+            const remoteWorks = snapshot.docs.map((doc) => ({
+              id: doc.id,
+              ...doc.data()
+            }));
+            if (remoteWorks.length > 0 || !snapshot.metadata.fromCache) {
+              allWorks = remoteWorks;
+              saveWorksCache(allWorks);
             }
-            const itemId = Number(e.currentTarget.getAttribute('data-id'));
-            await deleteWorkItem(itemId);
-            await renderGallery();
-          });
-
-          galleryContainer.appendChild(card);
-        });
-      } catch (err) {
-        console.error(err);
-        galleryContainer.innerHTML = `
-          <div class="empty-state">تعذر تحميل المعرض من ذاكرة المتصفح.</div>
-        `;
-      }
+            renderWorks();
+          },
+          () => {
+            renderWorks();
+          }
+        );
     }
 
-    filtersContainer.addEventListener('click', async (e) => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-
-      const selectedCat = btn.getAttribute('data-category');
-      if (!CATEGORIES.includes(selectedCat)) return;
-
-      currentCategory = selectedCat;
-      document.querySelectorAll('.filter-btn').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-category') === currentCategory);
-      });
-
-      await renderGallery();
-    });
-
-    openModalBtn.addEventListener('click', async () => {
-      if (!isAdminMode) {
-        openAuthModal();
-        return;
-      }
-      if (currentCategory !== 'الكل') {
-        workCategorySelect.value = currentCategory;
-      }
-      await updateLimitHint();
-      addModalBackdrop.classList.add('open');
-    });
-
-    cancelModalBtn.addEventListener('click', () => {
-      addModalBackdrop.classList.remove('open');
-      addWorkForm.reset();
-    });
-
-    addModalBackdrop.addEventListener('click', (e) => {
-      if (e.target === addModalBackdrop) {
-        addModalBackdrop.classList.remove('open');
-        addWorkForm.reset();
+    adminToggleBtn.addEventListener("click", () => {
+      if (isAdmin) {
+        adminPanel.classList.toggle("open");
+      } else {
+        openModal("authModal");
       }
     });
 
-    viewerBackdrop.addEventListener('click', () => {
-      viewerBackdrop.classList.remove('open');
-      viewerImg.src = '';
-    });
-
-    addWorkForm.addEventListener('submit', async (e) => {
+    document.getElementById("authForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!isAdminMode) {
-        openAuthModal();
+      const pass = document.getElementById("adminPassInput").value.trim();
+      if (pass === ADMIN_PASS) {
+        isAdmin = true;
+        closeModal("authModal");
+        document.getElementById("adminPassInput").value = "";
+        adminPanel.classList.add("open");
+        adminToggleBtn.textContent = "لوحة الإدارة ✓";
+        renderWorks();
+        showToast("تم فتح وضع الإدارة");
+      } else {
+        showToast("كلمة المرور غير صحيحة");
+      }
+    });
+
+    document.getElementById("logoutAdminBtn").addEventListener("click", () => {
+      isAdmin = false;
+      adminPanel.classList.remove("open");
+      adminToggleBtn.textContent = "وضع الإدارة";
+      renderWorks();
+      showToast("تم الخروج من وضع الإدارة");
+    });
+
+    document.getElementById("addWorkForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin) {
+        openModal("authModal");
         return;
       }
 
-      const files = workImageInput.files ? Array.from(workImageInput.files) : [];
-      if (files.length === 0) {
-        alert('يرجى اختيار صورة واحدة على الأقل');
+      const title = document.getElementById("workTitle").value.trim();
+      const category = document.getElementById("workCategory").value;
+      const description = document.getElementById("workDesc").value.trim();
+      const fileInput = document.getElementById("workFile");
+      const urlInput = document.getElementById("workUrl").value.trim();
+      const saveBtn = document.getElementById("saveWorkBtn");
+
+      let imageData = urlInput;
+      if (fileInput.files && fileInput.files[0]) {
+        imageData = await compressImageToDataUrl(fileInput.files[0]);
+      }
+
+      if (!imageData) {
+        showToast("يرجى اختيار صورة أو إدخال رابط صورة");
         return;
       }
 
-      const selectedCat = normalizeCategory(workCategorySelect.value);
-      const customTitle = workTitleInput.value.trim();
-
-      saveWorkBtn.disabled = true;
-      cancelModalBtn.disabled = true;
-
-      let savedCount = 0;
+      saveBtn.disabled = true;
+      saveBtn.textContent = "جاري النشر...";
 
       try {
-        for (let i = 0; i < files.length; i++) {
-          saveWorkBtn.textContent = `جاري حفظ ${i + 1} من ${files.length}...`;
-
-          await saveWorkItem({
-            id: nextUniqueId(),
-            category: selectedCat,
-            title: customTitle || selectedCat,
-            imageBlob: files[i]
-          });
-
-          savedCount += 1;
-        }
-
-        currentCategory = selectedCat;
-        document.querySelectorAll('.filter-btn').forEach((b) => {
-          b.classList.toggle('active', b.getAttribute('data-category') === currentCategory);
+        await db.collection(COLLECTION_NAME).add({
+          title,
+          category,
+          description,
+          image: imageData,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-
-        addModalBackdrop.classList.remove('open');
-        addWorkForm.reset();
-        await renderGallery();
-      } catch (err) {
-        console.error(err);
-        await renderGallery();
-        if (err && err.message === 'QUOTA_EXCEEDED') {
-          alert(`تم حفظ ${savedCount} من ${files.length} صور، وذاكرة التخزين المتاحة على الجهاز امتلأت.`);
-        } else {
-          alert(`تم حفظ ${savedCount} من ${files.length} صور، وحدث خطأ أثناء إكمال الباقي.`);
-        }
+        e.target.reset();
+        showToast("تم نشر التصميم وحفظه");
+      } catch {
+        showToast("حدث خطأ أثناء الحفظ");
       } finally {
-        saveWorkBtn.disabled = false;
-        cancelModalBtn.disabled = false;
-        saveWorkBtn.textContent = 'حفظ';
+        saveBtn.disabled = false;
+        saveBtn.textContent = "نشر التصميم";
       }
     });
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
+    document.getElementById("categories").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCategory = btn.dataset.cat;
+      renderWorks();
+    });
 
-    initAdminAuth();
-    renderGallery();
+    document.getElementById("openPickedModalBtn").addEventListener("click", () => {
+      const pickedWorks = allWorks.filter((w) => pickedIds.includes(w.id));
+      const pickedList = document.getElementById("pickedList");
+
+      if (!pickedWorks.length) {
+        pickedList.innerHTML = `<div class="empty">لم يقم الزبون بتحديد أي تصميم بعد.</div>`;
+      } else {
+        pickedList.innerHTML = pickedWorks
+          .map(
+            (w) => `
+              <div class="picked-item">
+                <img src="${w.image}" alt="${escapeHtml(w.title)}" />
+                <div class="picked-info">
+                  <strong>${escapeHtml(w.title)}</strong>
+                  <span>${escapeHtml(w.category || "ديكور")}</span>
+                </div>
+                <button class="btn btn-danger" type="button" onclick="togglePickWork('${w.id}'); document.getElementById('openPickedModalBtn').click();">إزالة</button>
+              </div>
+            `
+          )
+          .join("");
+      }
+      openModal("pickedModal");
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      const pickedWorks = allWorks.filter((w) => pickedIds.includes(w.id));
+      if (!pickedWorks.length) {
+        showToast("لا توجد تصاميم محددة لنسخها");
+        return;
+      }
+
+      const lines = [
+        "طلب تصاميم ديكور من معرض DecorApp:",
+        ...pickedWorks.map((w, idx) => `${idx + 1}. ${w.title} (${w.category || "ديكور"})`)
+      ];
+      const summary = lines.join("\n");
+
+      try {
+        await navigator.clipboard.writeText(summary);
+        showToast("تم نسخ ملخص طلب الزبون");
+      } catch {
+        showToast("تعذر النسخ التلقائي");
+      }
+    });
+
+    document.getElementById("clearPickedBtn").addEventListener("click", () => {
+      pickedIds = [];
+      savePickedIds();
+      renderWorks();
+      closeModal("pickedModal");
+      showToast("تم مسح التصاميم المحددة");
+    });
+
+    savePickedIds();
+    renderWorks();
+    listenToWorks();
   </script>
 </body>
 </html>
