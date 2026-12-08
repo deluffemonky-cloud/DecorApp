@@ -23,6 +23,7 @@
       --accent: #e5a93c;
       --accent-2: #c98a1e;
       --success: #22c55e;
+      --whatsapp: #25d366;
       --danger: #ef4444;
       --radius: 16px;
     }
@@ -39,7 +40,7 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.65;
-      padding-bottom: 104px;
+      padding-bottom: 108px;
     }
 
     .container {
@@ -49,7 +50,7 @@
     }
 
     header {
-      background: rgba(19, 23, 34, 0.88);
+      background: rgba(19, 23, 34, 0.9);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -73,11 +74,29 @@
       font-size: 0.92rem;
     }
 
+    .contact-strip {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phone-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     .header-actions {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 6px;
+      gap: 8px;
     }
 
     .designer-tag {
@@ -104,6 +123,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      text-decoration: none;
     }
 
     .btn-primary {
@@ -113,6 +133,15 @@
 
     .btn-primary:hover {
       filter: brightness(1.06);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #08130c;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(1.05);
     }
 
     .btn-secondary {
@@ -256,7 +285,7 @@
 
     .card-img-wrap {
       position: relative;
-      height: 210px;
+      height: 220px;
       background: var(--surface-2);
       overflow: hidden;
     }
@@ -272,7 +301,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(11, 13, 18, 0.82);
+      background: rgba(11, 13, 18, 0.84);
       color: var(--accent);
       padding: 4px 10px;
       border-radius: 999px;
@@ -329,7 +358,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(19, 23, 34, 0.94);
+      background: rgba(19, 23, 34, 0.95);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 12px 16px;
@@ -461,6 +490,12 @@
       <div class="brand">
         <h1>DecorApp</h1>
         <p>معرض تصاميم الديكور والجبس والأسقف المستعارة</p>
+        <div class="contact-strip">
+          <span class="phone-pill">مهندس الديكور: محمد دبوان — 773457194</span>
+          <a id="headerWhatsappBtn" class="btn btn-whatsapp" href="https://wa.me/967773457194" target="_blank" rel="noopener noreferrer">
+            تواصل واتساب
+          </a>
+        </div>
       </div>
       <div class="header-actions">
         <button id="adminToggleBtn" class="btn btn-secondary" type="button">وضع الإدارة</button>
@@ -480,7 +515,7 @@
           <div class="field">
             <label for="workCategory">القسم</label>
             <select id="workCategory">
-              <option value="ديكورات جبس">ديكورات جبس</option>
+              <option value="ديكورات جبسية">ديكورات جبسية</option>
               <option value="أسقف مستعارة">أسقف مستعارة</option>
               <option value="بديل الرخام والخشب">بديل الرخام والخشب</option>
               <option value="إضاءات مخفية">إضاءات مخفية</option>
@@ -510,7 +545,7 @@
     <div class="filters-bar">
       <div id="categories" class="categories">
         <button class="cat-btn active" data-cat="الكل" type="button">الكل</button>
-        <button class="cat-btn" data-cat="ديكورات جبس" type="button">ديكورات جبس</button>
+        <button class="cat-btn" data-cat="ديكورات جبسية" type="button">ديكورات جبسية</button>
         <button class="cat-btn" data-cat="أسقف مستعارة" type="button">أسقف مستعارة</button>
         <button class="cat-btn" data-cat="بديل الرخام والخشب" type="button">بديل الرخام والخشب</button>
         <button class="cat-btn" data-cat="إضاءات مخفية" type="button">إضاءات مخفية</button>
@@ -521,7 +556,7 @@
     <div id="worksGrid" class="grid"></div>
 
     <footer>
-      Designed by <span>Esmail Dabwan</span> — DecorApp
+      Designed by <span>Esmail Dabwan</span> — DecorApp | م. محمد دبوان — واتساب: 773457194
     </footer>
   </div>
 
@@ -529,11 +564,14 @@
   <div class="client-bar">
     <div class="client-bar-inner">
       <div>
-        <strong>التصاميم المحددة للزبون:</strong>
+        <strong>التصاميم المحددة:</strong>
         <span id="pickedCount">0</span>
       </div>
-      <div style="display: flex; gap: 8px;">
-        <button id="openPickedModalBtn" class="btn btn-primary" type="button">عرض ومشاركة طلب الزبون</button>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a id="barWhatsappBtn" class="btn btn-whatsapp" href="https://wa.me/967773457194" target="_blank" rel="noopener noreferrer">
+          إرسال عبر واتساب
+        </a>
+        <button id="openPickedModalBtn" class="btn btn-primary" type="button">عرض اختياراتي</button>
       </div>
     </div>
   </div>
@@ -561,12 +599,15 @@
   <div id="pickedModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3>التصاميم المحددة للزبون</h3>
+        <h3>التصاميم المحددة</h3>
         <button class="btn btn-secondary" type="button" onclick="closeModal('pickedModal')">إغلاق</button>
       </div>
       <div id="pickedList" class="picked-list"></div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button id="copyOrderBtn" class="btn btn-primary" type="button">نسخ ملخص الطلب</button>
+        <a id="modalWhatsappBtn" class="btn btn-whatsapp" href="https://wa.me/967773457194" target="_blank" rel="noopener noreferrer">
+          إرسال الطلب عبر واتساب
+        </a>
+        <button id="copyOrderBtn" class="btn btn-primary" type="button">نسخ الطلب</button>
         <button id="clearPickedBtn" class="btn btn-danger" type="button">مسح التحديد</button>
       </div>
     </div>
@@ -589,6 +630,7 @@
     const CACHE_KEY = "decorapp_works_cache_v1";
     const PICKED_KEY = "decorapp_picked_ids";
     const ADMIN_PASS = "esmail.cr7";
+    const ENGINEER_WA_PHONE = "967773457194";
 
     let allWorks = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
     let selectedCategory = "الكل";
@@ -599,6 +641,32 @@
     const adminPanel = document.getElementById("adminPanel");
     const adminToggleBtn = document.getElementById("adminToggleBtn");
     const pickedCountEl = document.getElementById("pickedCount");
+
+    function buildOrderMessage() {
+      const pickedWorks = allWorks.filter((w) => pickedIds.includes(w.id));
+      if (!pickedWorks.length) {
+        return "السلام عليكم م. محمد دبوان، أرغب بالاستفسار عن تصاميم الديكور والجبس.";
+      }
+      const lines = [
+        "السلام عليكم م. محمد دبوان، هذه التصاميم التي اخترتها من المعرض:",
+        ...pickedWorks.map((w, idx) => `${idx + 1}. ${w.title} (${w.category || "ديكور"})`)
+      ];
+      return lines.join("\n");
+    }
+
+    function updateWhatsappLinks() {
+      const encoded = encodeURIComponent(buildOrderMessage());
+      const waUrl = `https://wa.me/${ENGINEER_WA_PHONE}?text=${encoded}`;
+      const plainUrl = `https://wa.me/${ENGINEER_WA_PHONE}?text=${encodeURIComponent("السلام عليكم م. محمد دبوان، أود التواصل بخصوص تصاميم الديكور.")}`;
+
+      const headerBtn = document.getElementById("headerWhatsappBtn");
+      const barBtn = document.getElementById("barWhatsappBtn");
+      const modalBtn = document.getElementById("modalWhatsappBtn");
+
+      if (headerBtn) headerBtn.href = plainUrl;
+      if (barBtn) barBtn.href = waUrl;
+      if (modalBtn) modalBtn.href = waUrl;
+    }
 
     function showToast(message) {
       const toast = document.getElementById("toast");
@@ -618,23 +686,24 @@
     function savePickedIds() {
       localStorage.setItem(PICKED_KEY, JSON.stringify(pickedIds));
       pickedCountEl.textContent = pickedIds.length;
+      updateWhatsappLinks();
     }
 
     function saveWorksCache(items) {
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(items));
       } catch {
-        // تجاهل إذا تجاوز حجم الكاش المحلي مع بقاء البيانات في Firestore
+        // الحفاظ على بيانات قاعدة البيانات دون إيقاف التطبيق
       }
     }
 
     function togglePickWork(id) {
       if (pickedIds.includes(id)) {
         pickedIds = pickedIds.filter((item) => item !== id);
-        showToast("تمت إزالة التصميم من تحديد الزبون");
+        showToast("تمت إزالة الاختيار");
       } else {
         pickedIds.push(id);
-        showToast("تم تحديد التصميم للزبون");
+        showToast("تم اختيار التصميم");
       }
       savePickedIds();
       renderWorks();
@@ -684,14 +753,14 @@
               </div>
               <div class="card-body">
                 <h3 class="card-title">${escapeHtml(work.title)}</h3>
-                <p class="card-desc">${escapeHtml(work.description || "تصميم ديكور متقن جاهز للطلب والتنفيذ.")}</p>
+                <p class="card-desc">${escapeHtml(work.description || "تصميم ديكور متقن جاهز للتنفيذ.")}</p>
                 <div class="card-actions">
                   <button
                     class="btn ${isPicked ? "btn-selected" : "btn-primary"}"
                     type="button"
                     onclick="togglePickWork('${work.id}')"
                   >
-                    ${isPicked ? "محدد للزبون ✓" : "تحديد للزبون"}
+                    ${isPicked ? "مختار ✓" : "اختر هذا"}
                   </button>
                   ${
                     isAdmin
@@ -727,7 +796,7 @@
       }
     }
 
-    // مزامنة الأعمال دون حذف أو مسح أي بيانات موجودة في Firestore
+    // قراءة البيانات فقط دون أي عملية مسح أو حذف تلقائي عند التطوير
     function listenToWorks() {
       db.collection(COLLECTION_NAME)
         .orderBy("createdAt", "desc")
@@ -741,6 +810,7 @@
               allWorks = remoteWorks;
               saveWorksCache(allWorks);
             }
+            updateWhatsappLinks();
             renderWorks();
           },
           () => {
@@ -840,7 +910,7 @@
       const pickedList = document.getElementById("pickedList");
 
       if (!pickedWorks.length) {
-        pickedList.innerHTML = `<div class="empty">لم يقم الزبون بتحديد أي تصميم بعد.</div>`;
+        pickedList.innerHTML = `<div class="empty">لم يتم اختيار أي تصميم بعد.</div>`;
       } else {
         pickedList.innerHTML = pickedWorks
           .map(
@@ -857,25 +927,20 @@
           )
           .join("");
       }
+      updateWhatsappLinks();
       openModal("pickedModal");
     });
 
     document.getElementById("copyOrderBtn").addEventListener("click", async () => {
       const pickedWorks = allWorks.filter((w) => pickedIds.includes(w.id));
       if (!pickedWorks.length) {
-        showToast("لا توجد تصاميم محددة لنسخها");
+        showToast("لا توجد تصاميم مختارة لنسخها");
         return;
       }
 
-      const lines = [
-        "طلب تصاميم ديكور من معرض DecorApp:",
-        ...pickedWorks.map((w, idx) => `${idx + 1}. ${w.title} (${w.category || "ديكور"})`)
-      ];
-      const summary = lines.join("\n");
-
       try {
-        await navigator.clipboard.writeText(summary);
-        showToast("تم نسخ ملخص طلب الزبون");
+        await navigator.clipboard.writeText(buildOrderMessage());
+        showToast("تم نسخ الطلب");
       } catch {
         showToast("تعذر النسخ التلقائي");
       }
@@ -886,10 +951,11 @@
       savePickedIds();
       renderWorks();
       closeModal("pickedModal");
-      showToast("تم مسح التصاميم المحددة");
+      showToast("تم مسح الاختيارات");
     });
 
     savePickedIds();
+    updateWhatsappLinks();
     renderWorks();
     listenToWorks();
   </script>
